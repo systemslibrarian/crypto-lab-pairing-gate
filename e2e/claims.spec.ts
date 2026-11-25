@@ -40,6 +40,12 @@ test('tampering shows the altered signature, not the original', async ({ page })
   const after = ((await sigVal.textContent()) ?? '').replace(/\s/g, '');
   expect(after, 'the displayed signature did not change after tampering').not.toBe(before);
   await expect(page.locator('#b-sig-label')).toContainText('ALTERED');
+  const copy = page.getByRole('button', { name: 'Copy signature to clipboard' });
+  await expect(copy).toHaveAttribute('data-copy', after);
+  await expect(page.locator('#b-tamper')).toBeDisabled();
+  await page.locator('#b-sign').click();
+  await expect(copy).toHaveAttribute('data-copy', before);
+  await expect(page.locator('#b-tamper')).toBeEnabled();
 });
 
 test('a failed verification actually highlights where the G_T values differ', async ({ page }) => {

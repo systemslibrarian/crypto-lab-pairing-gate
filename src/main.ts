@@ -833,6 +833,7 @@ $('#b-tamper').addEventListener('click', async () => {
   if (!bState || !bState.sig) return;
   try {
     await loadCrypto();
+    if (!bState?.sig || bState.tampered) return;
     const sigBytes = bls.Signature.toBytes(bState.sig);
     const sigHexBeforeTamper = bState.sig.toHex();
     let note = '';
@@ -859,12 +860,14 @@ $('#b-tamper').addEventListener('click', async () => {
     }
 
     bState.tampered = true;
+    setDisabled('#b-tamper', true);
     setDisabled('#b-verify', false);
 
     // Show the signature that will actually be verified. Leaving the original
     // on screen meant the learner compared pairings against a value the page
     // was no longer using, and the altered bytes were never visible anywhere.
     const tamperedHex = bState.sig.toHex();
+    $<HTMLButtonElement>('#b-sig-block .copy-btn').dataset.copy = tamperedHex;
     const sigVal = document.getElementById('b-sig-val');
     const sigLabel = document.getElementById('b-sig-label');
     if (sigVal) {
