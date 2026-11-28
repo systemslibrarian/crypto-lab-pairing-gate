@@ -20,6 +20,18 @@ const point = bls12_381.G1.hashToCurve(new Uint8Array(), { DST: rfcDst });
 const generator = bls12_381.G2.Point.BASE;
 const gt = bls12_381.fields.Fp12;
 
+test('the BLS12-381 embedding degree is exactly 12', () => {
+  const p = bls12_381.fields.Fp.ORDER;
+  const r = bls12_381.fields.Fr.ORDER;
+  assert.equal(p.toString(2).length, 381);
+  assert.equal(r.toString(2).length, 255);
+  let residue = 1n;
+  for (let k = 1; k <= 12; k++) {
+    residue = residue * p % r;
+    assert.equal(residue === 1n, k === 12);
+  }
+});
+
 test('RFC 9380 J.9.1 hash-to-curve point matches both published coordinates', () => {
   const { x, y } = point.toAffine();
   assert.equal(x.toString(16).padStart(96, '0'), rfcX);

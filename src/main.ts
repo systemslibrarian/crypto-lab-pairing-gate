@@ -242,7 +242,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <summary>The gory details: field towers, embedding degree, and the Ate pairing</summary>
     <div class="gory-body">
       <p>Under the hood, the three groups live in a tower of extension fields built on the 381-bit base prime <em>p</em>. <span class="g1">G₁</span> is a subgroup of the curve over the base field 𝔽<sub>p</sub>; <span class="g2">G₂</span> lives over the quadratic extension 𝔽<sub>p²</sub> (which is why its points are twice as big); and the target <span class="gt">G<sub>T</sub></span> is the order-<em>r</em> subgroup inside 𝔽<sub>p¹²</sub>. This page exposes the library's twelve 48-byte base-field limbs as a <strong>576-byte raw diagnostic value</strong>; that is not a claim that protocols use a standardized 576-byte G<sub>T</sub> wire encoding.</p>
-      <p>The number 12 is the <strong>embedding degree</strong> <em>k</em>: the smallest <em>k</em> such that the group order <em>r</em> divides <em>p<sup>k</sup> − 1</em>. It has to be small enough that arithmetic in 𝔽<sub>p¹²</sub> is tractable, yet large enough that the discrete log there stays as hard as an RSA key of comparable size — <em>k</em> = 12 is the sweet spot for the ~128-bit security target.</p>
+      <p>The number 12 is the <strong>embedding degree</strong> <em>k</em>: the smallest <em>k</em> such that the group order <em>r</em> divides <em>p<sup>k</sup> − 1</em>. For BLS12-381, none of the powers from 1 through 11 satisfies that divisibility test. The twelfth does. The 381-bit prime describes the base field. Estimating security also requires considering the source groups and the target group in the extension field.</p>
       <p>The pairing itself is computed as an <strong>optimal Ate pairing</strong>: a Miller loop accumulates line functions, then a <em>final exponentiation</em> by <em>(p¹² − 1)/r</em> maps the Miller-loop result into the prime-order target subgroup G<sub>T</sub>. The demos compare the library's resulting field representation byte-for-byte.</p>
     </div>
   </details>
@@ -256,10 +256,10 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       <tr><th scope="col">Parameter</th><th scope="col">Value</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row">Embedding degree</th><td>k = 12 (required for efficient pairings)</td></tr>
+      <tr><th scope="row">Embedding degree</th><td>k = 12 for this curve</td></tr>
       <tr><th scope="row">Field size</th><td>381 bits</td></tr>
       <tr><th scope="row">Scalar field</th><td>255-bit prime order r (≈ 2²⁵⁵; comparable to Ed25519's ~252-bit scalar)</td></tr>
-      <tr><th scope="row">Classical security</th><td>~128 bits</td></tr>
+      <tr><th scope="row">Classical security target</th><td>Approximately 128 bits</td></tr>
       <tr><th scope="row">Quantum security</th><td>None — Shor's algorithm recovers sk from PK in polynomial time</td></tr>
     </tbody>
   </table>
