@@ -58,6 +58,44 @@ test('editing the message retires an in-flight aggregate result', async ({ page 
   await expect(page.locator('#c-output')).toContainText('Message changed — sign again.');
 });
 
+test('fresh key generation and its message edit retire the verified aggregate', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await boot(page);
+  await prepareTwoSignerAggregate(page);
+  await page.locator('#c-aggregate').click();
+  await expect(page.locator('#c-grid')).toContainText('AGGREGATE VALID');
+
+  const retirement = await page.evaluate(() => {
+    (document.querySelector('#c-keygen') as HTMLButtonElement).click();
+    const grid = document.querySelector('#c-grid')?.textContent ?? '';
+    const output = document.querySelector('#c-output')?.textContent ?? '';
+    const retiredAtKeygen = !grid.includes('AGGREGATE VALID')
+      && !output.includes('Final equation: 2 pairing terms')
+      && output.includes('prior aggregate evidence retired');
+
+    // The already-loaded crypto promise resumes on a microtask. Dispatching
+    // synchronously here guarantees that the edit exercises the empty-signer
+    // state established at the start of this replacement key-generation run.
+    const message = document.querySelector('#c-msg') as HTMLInputElement;
+    message.value = 'message changed during fresh key generation';
+    message.dispatchEvent(new Event('input', { bubbles: true }));
+    return {
+      retiredAtKeygen,
+      outputAfterEdit: document.querySelector('#c-output')?.textContent ?? '',
+    };
+  });
+  expect(retirement.retiredAtKeygen, 'fresh key generation left the previous verdict visible').toBe(true);
+  expect(retirement.outputAfterEdit).toContain('Message changed — generate keypairs again.');
+
+  await expect(page.locator('#c-output')).toContainText('Message changed — generate keypairs again.');
+  await expect(page.locator('#c-grid')).toBeEmpty();
+  await expect(page.locator('#c-sign')).toBeDisabled();
+  await expect(page.locator('#c-aggregate')).toBeDisabled();
+  await page.waitForTimeout(500);
+  await expect(page.locator('#c-grid')).toBeEmpty();
+  await expect(page.locator('#c-output')).toContainText('Message changed — generate keypairs again.');
+});
+
 test('changing the count retires in-flight key generation', async ({ page }) => {
   await boot(page);
   await page.locator('#c-count').fill('100');

@@ -2,7 +2,7 @@
 
 ## What It Is
 
-crypto-lab-pairing-gate implements the minimal-signature-size Proof-of-Possession BLS ciphersuite over BLS12-381, with 48-byte G1 signatures and 96-byte G2 public keys. A bilinear pairing `e: G1 × G2 → GT` satisfies `e(aP, bQ) = e(P, Q)^(ab)` and makes the signature verification equation possible. For same-message aggregation, collecting n signatures and public keys takes O(n) point additions; the resulting constant-size aggregate has a final verification equation with two pairing terms. The original BLS construction proves signature security from a computational Diffie-Hellman variant in a random-oracle model, while the current CFRG specification remains an Internet-Draft. BLS12-381 is a type-3 pairing, so G1 and G2 are distinct and are not interchangeable even though separately specified ciphersuites can reverse their roles. It targets roughly 128-bit classical security and has no post-quantum security because Shor's algorithm breaks the underlying discrete-log problem.
+crypto-lab-pairing-gate implements the minimal-signature-size Proof-of-Possession BLS ciphersuite over BLS12-381, with 48-byte G1 signatures and 96-byte G2 public keys. A bilinear pairing `e: G1 × G2 → GT` satisfies `e(aP, bQ) = e(P, Q)^(ab)` and makes the signature verification equation possible. For same-message aggregation, collecting n signatures and public keys takes O(n) point additions; the resulting constant-size aggregate has a final verification equation with two pairing terms. The live aggregate is an honest-key classroom example whose keys are generated internally; production use of the draft's proof-of-possession scheme requires validated inputs and a valid proof for every participant before the fast aggregate check. The original BLS construction proves signature security from a computational Diffie-Hellman variant in a random-oracle model, while the current CFRG specification remains an Internet-Draft. BLS12-381 is a type-3 pairing, so G1 and G2 are distinct and are not interchangeable even though separately specified ciphersuites can reverse their roles. It targets roughly 128-bit classical security and has no post-quantum security because Shor's algorithm breaks the underlying discrete-log problem.
 
 ## When to Use It
 
@@ -39,7 +39,7 @@ Generate BLS keypairs, sign messages, and verify signatures using real BLS12-381
 - **Ethereum proof-of-stake consensus:** validators are assigned to committees and each active validator attests once per epoch. Ethereum uses 48-byte G1 public keys and 96-byte G2 signatures, the opposite orientation from this demo; its deposit signature covers a domain-separated `DepositMessage`, not the CFRG draft's `PopProve(PK)` input.
 - **Zcash Sapling:** BLS12-381 was designed for Zcash's Groth16 zk-SNARK verifier, where pairing equations check proof validity.
 - **Internet Computer (DFINITY):** uses BLS threshold signatures for chain-key cryptography, enabling deterministic randomness beacons and cross-subnet message authentication.
-- **Filecoin:** aggregates miner message signatures using BLS to reduce on-chain transaction size.
+- **Filecoin:** a block's `BLSAggregate` covers included BLS-signed message CIDs under their sending actors' keys; the block producer's own header signature is separate.
 - **Ethereum EIP-2537:** adds BLS12-381 precompiles to the EVM, enabling smart contracts to verify BLS signatures and pairings on-chain.
 
 ## How to Run Locally

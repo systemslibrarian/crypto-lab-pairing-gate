@@ -273,13 +273,13 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <h2>B — BLS Signature Scheme</h2>
 
   <h3>B1 — The Three Algorithms</h3>
-  <p><strong>Key generation:</strong> Private key sk ∈ ℤ<sub>r</sub> (random scalar). Public key <span class="g2">PK = sk · G₂</span> (G₂ point, 96 bytes).</p>
+  <p><strong>Key generation:</strong> Private key 1 ≤ sk &lt; r (a nonzero scalar in ℤ<sub>r</sub>). Public key <span class="g2">PK = sk · G₂</span> (G₂ point, 96 bytes).</p>
   <p><strong>Signing:</strong> Hash message to G₁: <span class="g1">H = hash_to_curve(message)</span>. Signature: <span class="g1">σ = sk · H</span> (G₁ point, 48 bytes).</p>
 
   <aside class="explainer" aria-label="What is hash-to-curve">
     <div class="explainer-head">What is <code>hash_to_curve</code>?</div>
     <div class="explainer-body">
-      <p>An ordinary hash like SHA-256 turns a message into <em>random bytes</em>. But BLS needs the message as an actual <span class="g1">point that sits on the elliptic curve</span> — you can't just reinterpret hash bytes as coordinates, because most random (x, y) pairs don't land on the curve. <code>hash_to_curve</code> (standardised in RFC 9380) does the extra work: it hashes the message, maps the result onto a valid curve point, and clears the cofactor so the point lands in the prime-order subgroup <span class="g1">G₁</span>. The output <span class="g1">H</span> is deterministic (same message → same point) and, crucially, nobody knows its discrete log — so it behaves like a random oracle, which the security proof needs.</p>
+      <p>An ordinary hash like SHA-256 deterministically turns a message into <em>pseudorandom-looking bytes</em>. But BLS needs the message as an actual <span class="g1">point that sits on the elliptic curve</span> — you can't just reinterpret hash bytes as coordinates, because most (x, y) pairs don't land on the curve. <code>hash_to_curve</code> (standardised in RFC 9380) does the extra work: it hashes to field elements, maps them onto curve points, adds the mapped points and clears the cofactor so the result lands in the prime-order subgroup <span class="g1">G₁</span>. The output <span class="g1">H</span> is deterministic (same message → same point). Under RFC 9380's construction and assumptions, the function is designed to be indifferentiable from a random oracle; that modeling guarantee is separate from the discrete-log hardness that BLS also relies on.</p>
       <div class="htc-visual" aria-hidden="true">
         <span class="htc-bytes">"slot 9841203"</span>
         <span class="htc-arrow">→ hash_to_curve →</span>
@@ -293,11 +293,11 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       </div>
     </div>
   </aside>
-  <p><strong>Verification:</strong> Check the pairing equation:</p>
+  <p><strong>Verification:</strong> Decode the signature, check its subgroup membership, and validate that the public key is a non-identity point in the correct subgroup. For those validated inputs, the final check is the pairing equation:</p>
   <div class="math-block">
     e(<span class="g1">σ</span>, <span class="g2">G₂</span>) = e(<span class="g1">H</span>, <span class="g2">PK</span>)
   </div>
-  <p>This works because <code>e(sk·H, G₂) = e(H, G₂)^sk = e(H, sk·G₂) = e(H, PK)</code>. <strong>Verification is nothing more than checking that these two pairings land on the <span class="gt">same G<sub>T</sub> element</span></strong> — the demo below proves that byte-for-byte.</p>
+  <p>This works because <code>e(sk·H, G₂) = e(H, G₂)^sk = e(H, sk·G₂) = e(H, PK)</code>. <strong>The equality is the final check for validated inputs, not the entire verification procedure.</strong> The demo below proves that final equality byte-for-byte for the points it generated internally.</p>
 
   <h3>B2 — Live Sign / Verify</h3>
   <div class="field-group">
@@ -344,7 +344,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     </tbody>
   </table>
   </div>
-  <p class="note">The drop to <strong>2 pairing terms in the final equation</strong> depends on every signer signing the <strong>same</strong> message and on every public key first passing the chosen rogue-key defense. Building σ<sub>agg</sub> and PK<sub>agg</sub> still takes O(n) point additions. If messages differ, aggregate verification needs a term for each distinct message — see Section D, defense&nbsp;2.</p>
+  <p class="note">The drop to <strong>2 pairing terms in the final equation</strong> depends on every signer signing the <strong>same</strong> message and on every public key first passing the chosen rogue-key defense. This closed demo generates every key internally, so it is an honest-key example. In the draft's proof-of-possession scheme, the caller must have a valid <code>PopVerify</code> result for every participant before the fast aggregate check; Section D demonstrates why. Building σ<sub>agg</sub> and PK<sub>agg</sub> still takes O(n) point additions. If messages differ, aggregate verification needs a term for each distinct message — see Section D, defense&nbsp;2.</p>
 
   <h3>C2 — Live Aggregation Demo</h3>
   <div class="field-group">
@@ -439,7 +439,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     </div>
     <div class="deployment-card">
       <h4>Filecoin</h4>
-      <p>Filecoin uses BLS signatures for miner messages to reduce transaction size. A block containing 1,000 miner messages uses 1 aggregate signature instead of 1,000 individual signatures — significant bandwidth savings on-chain.</p>
+      <p>A Filecoin block's <code>BLSAggregate</code> covers the CIDs of its included BLS-signed messages under their sending actors' keys. The block producer's own authentication is a separate signature over the block header.</p>
     </div>
   </div>
 
@@ -452,7 +452,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     </thead>
     <tbody>
       <tr><th scope="row">Ed25519</th><td>32 bytes</td><td>64 bytes</td><td>Fast (no pairing)</td></tr>
-      <tr><th scope="row">ECDSA P-256</th><td>64 bytes</td><td>64 bytes</td><td>Fast (no pairing)</td></tr>
+      <tr><th scope="row">ECDSA P-256 (raw components)</th><td>64-byte x‖y payload; SEC 1 point encoding is 33 bytes compressed or 65 bytes uncompressed</td><td>64-byte fixed-width r‖s in COSE ES256; other encodings differ</td><td>Fast (no pairing)</td></tr>
       <tr><th scope="row">This demo (G₁ sig, G₂ key)</th><td>96 bytes</td><td>48 bytes</td><td>2 pairing terms</td></tr>
       <tr><th scope="row">Same-message aggregate (n signers)</th><td>96-byte aggregate key</td><td>48-byte aggregate signature</td><td>O(n) additions + 2 pairing terms</td></tr>
     </tbody>
@@ -948,9 +948,12 @@ cCountInput().addEventListener('input', () => {
   announce('c-status', 'Signer count changed. Generate keypairs again.');
 });
 
-// Changing the message invalidates existing signatures.
+// Changing the message invalidates existing signatures and every displayed
+// aggregate result, including while a replacement key-generation run has
+// temporarily emptied cSigners.
 $<HTMLInputElement>('#c-msg').addEventListener('input', () => {
   cEpoch.retire();
+  const hadSigners = cSigners.length > 0;
   cHashedMsg = null;
   cSigners.forEach((s) => (s.sig = null));
   renderSignerGrid(false);
@@ -960,10 +963,9 @@ $<HTMLInputElement>('#c-msg').addEventListener('input', () => {
   setDisabled('#c-aggregate', true);
   $<HTMLButtonElement>('#c-keygen').textContent = 'Generate All Keypairs';
   $<HTMLButtonElement>('#c-sign').textContent = 'Sign All';
-  if (cSigners.length) {
-    cOutput().innerHTML = '<p class="empty-hint">Message changed — sign again.</p>';
-    announce('c-status', 'Message changed. Sign again.');
-  }
+  const nextStep = hadSigners ? 'sign again' : 'generate keypairs again';
+  cOutput().innerHTML = `<p class="empty-hint">Message changed — ${nextStep}.</p>`;
+  announce('c-status', `Message changed. ${nextStep[0].toUpperCase()}${nextStep.slice(1)}.`);
 });
 
 $('#c-keygen').addEventListener('click', async () => {
@@ -978,6 +980,8 @@ $('#c-keygen').addEventListener('click', async () => {
   clearSignerSecrets();
   cSigners = [];
   cHashedMsg = null;
+  cGrid().innerHTML = '';
+  cOutput().innerHTML = '<p class="empty-hint">Generating fresh keypairs — prior aggregate evidence retired.</p>';
   const generated: Signer[] = [];
 
   setDisabled('#c-keygen', true);

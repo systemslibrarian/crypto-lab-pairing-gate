@@ -106,6 +106,20 @@ const cases = [
     browser('editing the message retires an in-flight aggregate result'),
   ],
   [
+    'fresh key generation leaves the old aggregate verdict visible',
+    'src/main.ts',
+    "  cGrid().innerHTML = '';\n  cOutput().innerHTML = '<p class=\"empty-hint\">Generating fresh keypairs — prior aggregate evidence retired.</p>';",
+    "  cOutput().innerHTML = '<p class=\"empty-hint\">Generating fresh keypairs — prior aggregate evidence retired.</p>';",
+    browser('fresh key generation and its message edit retire the verified aggregate'),
+  ],
+  [
+    'message edit with no signers leaves the key-generation status visible',
+    'src/main.ts',
+    '  cOutput().innerHTML = `<p class="empty-hint">Message changed — ${nextStep}.</p>`;',
+    '  if (hadSigners) cOutput().innerHTML = `<p class="empty-hint">Message changed — ${nextStep}.</p>`;',
+    browser('fresh key generation and its message edit retire the verified aggregate'),
+  ],
+  [
     'Ethereum is said to use the demo orientation',
     'src/main.ts',
     'Ethereum uses that opposite, minimal-public-key-size orientation: 48-byte G₁ keys and 96-byte G₂ signatures.',
