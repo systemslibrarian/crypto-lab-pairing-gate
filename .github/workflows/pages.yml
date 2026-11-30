@@ -18,9 +18,6 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # The focused checks below apply only to this reviewed push on main.
-env:
-  REVIEWED_LESSON: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '4019613b5c3c94d5a49794e33f682020d348d25c' }}
-
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -30,11 +27,6 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Confirm the exact reviewed parent and workflow-only delta
-        if: env.REVIEWED_LESSON == 'true'
-        run: |
-          test "$(git rev-parse HEAD^)" = '676eda7ecfc6aced2018eae6a0833742b9e933e9'
-          git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/pages.yml'
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
@@ -51,11 +43,7 @@ jobs:
         continue-on-error: true
         run: npm audit
       - name: Run the standard checks
-        if: env.REVIEWED_LESSON != 'true'
         run: npm run check
-      - name: Verify the field parameters and pairing examples
-        if: env.REVIEWED_LESSON == 'true'
-        run: node --import tsx --test --test-name-pattern='embedding degree|RFC 9380|nontrivial pairing identity|teaching ciphersuite signs' tests/pairing.test.mjs
       - run: npm run test:workflow
       - run: npm run build
 
@@ -84,11 +72,7 @@ jobs:
         continue-on-error: true
         run: npm audit
       - name: Run the standard checks
-        if: env.REVIEWED_LESSON != 'true'
         run: npm run check
-      - name: Verify the field parameters and pairing examples
-        if: env.REVIEWED_LESSON == 'true'
-        run: node --import tsx --test --test-name-pattern='embedding degree|RFC 9380|nontrivial pairing identity|teaching ciphersuite signs' tests/pairing.test.mjs
       - run: npm run test:workflow
       - run: npm run build
 
@@ -104,21 +88,9 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Install Playwright browser
-        if: env.REVIEWED_LESSON != 'true'
         run: npx playwright install --with-deps chromium
       - name: Browser claims and WCAG A/AA gates
-        if: env.REVIEWED_LESSON != 'true'
         run: npm run test:a11y
-      - name: Build the reviewed site
-        if: env.REVIEWED_LESSON == 'true'
-        run: npm run build
-      - name: Match the complete site to the tested build
-        if: env.REVIEWED_LESSON == 'true'
-        working-directory: dist
-        run: |
-          set -euo pipefail
-          digest=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${digest%% *}" = '95e174f38f859d27cd592284dfd222761651ec498537eeeafeabb4e6a618a1c6'
       - name: Package the tested site for Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
@@ -137,16 +109,10 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Install Playwright browser
-        if: env.REVIEWED_LESSON != 'true'
         run: npx playwright install --with-deps chromium
-      - name: Check the published parameter example on Node 26
-        if: env.REVIEWED_LESSON == 'true'
-        run: node --import tsx --test --test-name-pattern='embedding degree|RFC 9380|nontrivial pairing identity|teaching ciphersuite signs' tests/pairing.test.mjs
       - name: Replay every recorded claim mutation
-        if: env.REVIEWED_LESSON != 'true'
         run: npm run test:mutations
       - name: Preserve exact mutation evidence
-        if: env.REVIEWED_LESSON != 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: pairing-gate-mutation-evidence-${{ github.sha }}
