@@ -260,12 +260,12 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       <tr><th scope="row">Field size</th><td>381 bits</td></tr>
       <tr><th scope="row">Scalar field</th><td>255-bit prime order r (≈ 2²⁵⁵; comparable to Ed25519's ~252-bit scalar)</td></tr>
       <tr><th scope="row">Classical security target</th><td>Approximately 128 bits</td></tr>
-      <tr><th scope="row">Quantum security</th><td>None — a sufficiently large quantum computer could recover sk from PK using Shor's algorithm</td></tr>
+      <tr><th scope="row">Quantum security</th><td>None — a sufficiently large, fault-tolerant quantum computer could recover sk from PK using Shor's algorithm</td></tr>
     </tbody>
   </table>
   </div>
   <p class="note" id="curve-advisory-context"><strong>December 2026 scope.</strong> <strong>OFFICIAL ACTION:</strong> the Ethereum Foundation's BN254 advisory includes attackers using ordinary computers. <strong>NOT NAMED:</strong> BLS12-381 is not named as affected in that warning or the AI labs' joint statement. The classical target above is a design goal, not a guarantee of present security. See the dated notice and Further reading.</p>
-  <p class="note">Like all elliptic-curve and pairing-based schemes, BLS has <strong>no</strong> post-quantum security: a large quantum computer running Shor's algorithm solves the discrete-log problem outright. Grover's algorithm only gives a square-root speedup against <em>symmetric</em> primitives — it does not apply to the discrete-log assumption that secures BLS.</p>
+  <p class="note">Quantum computers already exist. BLS has <strong>no</strong> post-quantum security because a sufficiently large, fault-tolerant quantum computer running Shor's algorithm solves the discrete-log problem outright. Grover's algorithm only gives a square-root speedup against <em>symmetric</em> primitives — it does not apply to the discrete-log assumption that secures BLS.</p>
   <p>BLS12-381 was chosen for Zcash Sapling (2018) and later adopted by Ethereum's proof-of-stake consensus. The "12" in BLS12-381 is the embedding degree; the "381" is the field size in bits.</p>
 </section>
 
