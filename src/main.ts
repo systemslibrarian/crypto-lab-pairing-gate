@@ -265,7 +265,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   </table>
   </div>
   <p class="note" id="curve-advisory-context"><strong>December 2026 scope.</strong> <strong>OFFICIAL ACTION:</strong> the Ethereum Foundation's BN254 advisory includes attackers using ordinary computers. <strong>NOT NAMED:</strong> BLS12-381 is not named as affected in that warning or the AI labs' joint statement. The classical target above is a design goal, not a guarantee of present security. See the dated notice and Further reading.</p>
-  <p class="note">Quantum computers already exist. BLS has <strong>no</strong> post-quantum security because a sufficiently large, fault-tolerant quantum computer running Shor's algorithm solves the discrete-log problem outright. Grover's algorithm only gives a square-root speedup against <em>symmetric</em> primitives — it does not apply to the discrete-log assumption that secures BLS.</p>
+  <p class="note">Quantum computers already exist. Fault tolerance limits errors. Q-Day for this signature scheme would also require the capacity and speed to forge signatures for deployed keys. BLS has <strong>no</strong> post-quantum security because a sufficiently large, fault-tolerant quantum computer running Shor's algorithm solves the discrete-log problem outright. Grover's algorithm only gives a square-root speedup against <em>symmetric</em> primitives — it does not apply to the discrete-log assumption that secures BLS.</p>
   <p>BLS12-381 was chosen for Zcash Sapling (2018) and later adopted by Ethereum's proof-of-stake consensus. The "12" in BLS12-381 is the embedding degree; the "381" is the field size in bits.</p>
 </section>
 

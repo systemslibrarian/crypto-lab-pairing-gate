@@ -30,7 +30,7 @@ crypto-lab-pairing-gate implements the minimal-signature-size Proof-of-Possessio
 - Use BLS12-381 specifically when your application requires pairing-based ZK-SNARK verification (Groth16) alongside signature operations.
 - Do not use BLS when signature verification speed is critical for a single signer — Ed25519 is significantly faster for individual signatures.
 - Do not use naive BLS aggregation without Proof of Possession or equivalent rogue key protection — the rogue key attack allows an attacker to forge aggregate signatures.
-- Do not use BLS for post-quantum security — BLS12-381 has no post-quantum security. Shor's algorithm recovers the private key from any public key in polynomial time on a cryptographically relevant quantum computer (CRQC).
+- Do not use BLS for post-quantum security — BLS12-381 has no post-quantum security. Shor's algorithm recovers the private key from any public key in polynomial time on a cryptographically relevant quantum computer (CRQC). Fault tolerance controls errors. Q-Day for BLS also requires a machine with the capacity and speed to compromise real keys in practice.
 - Do NOT use this implementation in production — it is a browser teaching demo; use a vetted BLS library (e.g. blst) for real deployments.
 
 ## Live Demo
