@@ -1,0 +1,18 @@
+[
+  {
+    "doi": "10.1007/3-540-45682-1_30",
+    "citation": "Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. ASIACRYPT 2001, pp. 514–532, 2001.",
+    "catalogId": "CL15810",
+    "checkedUtc": "2026-12-21",
+    "label": "BLS signature construction",
+    "note": "The original short-signature construction paper."
+  },
+  {
+    "label": "Hash-to-curve component",
+    "citation": "A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023.",
+    "doi": "10.17487/RFC9380",
+    "catalogId": "CL18903",
+    "checkedUtc": "2026-12-21",
+    "note": "The mapping and interoperability specification for the local hash-to-curve component."
+  }
+]

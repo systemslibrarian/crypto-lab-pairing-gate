@@ -80,7 +80,7 @@ the pairing identity, aggregate verification, rogue-key rejection, input bounds,
 and stale-operation retirement. CI additionally enforces workflow policy,
 mutation evidence, the production build, and browser accessibility and behavior.
 
-## Further reading
+## Curve status sources
 
 - [Curve status · Dec 2026 — shared dated notice and source links](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md).
 - [Ethereum Foundation, BN254 security warning (6 December 2026)](https://blog.ethereum.org/2026/12/06/bn254-security-warning) — **OFFICIAL ACTION**; BLS12-381 is **NOT NAMED** in this warning.
@@ -107,3 +107,14 @@ mutation evidence, the production build, and browser accessibility and behavior.
 [nyt]: https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html
 [nyt-copy]: https://www.inquirer.com/news/nation-world/ai-national-security-break-encryption-elliptic-curve-cryptography-anthropic-openai-china-20261208.html
 [joint]: https://www.anthropic.com/news/joint-statement-cryptography
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **BLS signature construction.** Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. ASIACRYPT 2001, pp. 514–532, 2001. [doi:10.1007/3-540-45682-1_30](https://doi.org/10.1007/3-540-45682-1_30). The original short-signature construction paper.
+- **Hash-to-curve component.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). The mapping and interoperability specification for the local hash-to-curve component.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

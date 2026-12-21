@@ -1,0 +1,44 @@
+{
+  "checkedUtc": "2026-12-21T15:16:31.782177+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.1007/3-540-45682-1_30",
+      "crossrefDoi": "10.1007/3-540-45682-1_30",
+      "title": "Short Signatures from the Weil Pairing",
+      "authors": [
+        "Dan Boneh",
+        "Ben Lynn",
+        "Hovav Shacham"
+      ],
+      "year": 2001,
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "ASIACRYPT 2001, pp. 514–532",
+      "crossrefPages": "514-532",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-45682-1_30",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-45682-1_30",
+      "catalogId": "CL15810",
+      "catalogRowAtCheck": 40741,
+      "citation": "Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. ASIACRYPT 2001, pp. 514–532, 2001."
+    },
+    {
+      "catalogId": "CL18903",
+      "catalogRowAtCheck": 43936,
+      "doi": "10.17487/RFC9380",
+      "crossrefDoi": "10.17487/rfc9380",
+      "title": "Hashing to Elliptic Curves",
+      "authors": [
+        "A. Faz-Hernandez",
+        "S. Scott",
+        "N. Sullivan",
+        "R. S. Wahby",
+        "C. A. Wood"
+      ],
+      "year": 2023,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc9380",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9380"
+    }
+  ]
+}
