@@ -14,5 +14,21 @@
     "catalogId": "CL18903",
     "checkedUtc": "2026-12-21",
     "note": "The mapping and interoperability specification for the local hash-to-curve component."
+  },
+  {
+    "label": "Original aggregate-signature construction",
+    "citation": "Dan Boneh, Craig Gentry, Ben Lynn, Hovav Shacham. Aggregate and Verifiably Encrypted Signatures from Bilinear Maps. EUROCRYPT 2003, LNCS 2656, pp. 416–432, 2003.",
+    "doi": "10.1007/3-540-39200-9_26",
+    "catalogId": "EP2002-0175",
+    "checkedUtc": "2026-12-22",
+    "note": "The original aggregate-signature construction grounds the aggregation lesson. Its original model is distinct from the current proof-of-possession ciphersuite; the lab’s stated input-validation and proof requirements remain necessary."
+  },
+  {
+    "label": "Identity-based encryption comparison",
+    "citation": "Dan Boneh, Matt Franklin. Identity-Based Encryption from the Weil Pairing. CRYPTO 2001, LNCS 2139, pp. 213–229, 2001.",
+    "doi": "10.1007/3-540-44647-8_13",
+    "catalogId": "CL304",
+    "checkedUtc": "2026-12-22",
+    "note": "A foundational comparison application of pairings to identity-based encryption, linked through the related IBE lab. This page implements BLS signing rather than the Boneh–Franklin encryption protocol."
   }
 ]

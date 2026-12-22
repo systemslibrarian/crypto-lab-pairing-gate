@@ -114,6 +114,8 @@ mutation evidence, the production build, and browser accessibility and behavior.
 
 - **BLS signature construction.** Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. ASIACRYPT 2001, pp. 514–532, 2001. [doi:10.1007/3-540-45682-1_30](https://doi.org/10.1007/3-540-45682-1_30). The original short-signature construction paper.
 - **Hash-to-curve component.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). The mapping and interoperability specification for the local hash-to-curve component.
+- **Original aggregate-signature construction.** Dan Boneh, Craig Gentry, Ben Lynn, Hovav Shacham. Aggregate and Verifiably Encrypted Signatures from Bilinear Maps. EUROCRYPT 2003, LNCS 2656, pp. 416–432, 2003. [doi:10.1007/3-540-39200-9_26](https://doi.org/10.1007/3-540-39200-9_26). The original aggregate-signature construction grounds the aggregation lesson. Its original model is distinct from the current proof-of-possession ciphersuite; the lab’s stated input-validation and proof requirements remain necessary.
+- **Identity-based encryption comparison.** Dan Boneh, Matt Franklin. Identity-Based Encryption from the Weil Pairing. CRYPTO 2001, LNCS 2139, pp. 213–229, 2001. [doi:10.1007/3-540-44647-8_13](https://doi.org/10.1007/3-540-44647-8_13). A foundational comparison application of pairings to identity-based encryption, linked through the related IBE lab. This page implements BLS signing rather than the Boneh–Franklin encryption protocol.
 
 <!-- END GENERATED FURTHER READING -->
 

@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T15:16:31.782177+00:00",
+  "checkedUtc": "2026-12-22T03:33:50.164108+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -39,6 +39,86 @@
       "crossrefPages": null,
       "officialSource": "https://www.rfc-editor.org/info/rfc9380",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9380"
+    },
+    {
+      "doi": "10.1007/3-540-39200-9_26",
+      "title": "Aggregate and Verifiably Encrypted Signatures from Bilinear Maps",
+      "authors": [
+        "Dan Boneh",
+        "Craig Gentry",
+        "Ben Lynn",
+        "Hovav Shacham"
+      ],
+      "editors": [],
+      "year": 2003,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Dan Boneh, Craig Gentry, Ben Lynn, Hovav Shacham. Aggregate and Verifiably Encrypted Signatures from Bilinear Maps. EUROCRYPT 2003, LNCS 2656, pp. 416–432, 2003.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-39200-9_26",
+      "catalogId": "EP2002-0175",
+      "checkedUtc": "2026-12-22T03:33:50.158752+00:00",
+      "crossrefDoi": "10.1007/3-540-39200-9_26",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-39200-9_26",
+      "editionNote": "Published EUROCRYPT chapter is from 2003; catalog year 2002 follows the earlier ePrint work. No report/chapter file-equivalence claim.",
+      "catalogRowAtCheck": 10793,
+      "catalogIdentityStatus": "Catalog title and DOI match the aggregate-signature work; catalog year 2002 is the preprint year, while the cited EUROCRYPT chapter was published in 2003. No file-equivalence claim."
+    },
+    {
+      "doi": "10.1007/3-540-44647-8_13",
+      "title": "Identity-Based Encryption from the Weil Pairing",
+      "authors": [
+        "Dan Boneh",
+        "Matt Franklin"
+      ],
+      "editors": [],
+      "year": 2001,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Dan Boneh, Matt Franklin. Identity-Based Encryption from the Weil Pairing. CRYPTO 2001, LNCS 2139, pp. 213–229, 2001.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-44647-8_13",
+      "catalogId": "CL304",
+      "checkedUtc": "2026-12-22T03:33:50.163986+00:00",
+      "crossrefDoi": "10.1007/3-540-44647-8_13",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-44647-8_13",
+      "catalogRowAtCheck": 412,
+      "catalogIdentityStatus": "Catalog identifies the original Boneh–Franklin 2001 work without a DOI in column N; reading uses its independently verified conference chapter DOI. No PDF equivalence claim."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T03:33:50.164088+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1007/3-540-45682-1_30",
+        "catalogId": "CL15810",
+        "catalogRowAtCheck": 40741,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The original short-signature construction paper."
+      },
+      {
+        "doi": "10.17487/RFC9380",
+        "catalogId": "CL18903",
+        "catalogRowAtCheck": 43936,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The mapping and interoperability specification for the local hash-to-curve component."
+      },
+      {
+        "doi": "10.1007/3-540-39200-9_26",
+        "catalogId": "EP2002-0175",
+        "catalogRowAtCheck": 10793,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Catalog title and DOI match the aggregate-signature work; catalog year 2002 is the preprint year, while the cited EUROCRYPT chapter was published in 2003. No file-equivalence claim.",
+        "selectionReason": "The original aggregate-signature construction grounds the aggregation lesson. Its original model is distinct from the current proof-of-possession ciphersuite; the lab’s stated input-validation and proof requirements remain necessary."
+      },
+      {
+        "doi": "10.1007/3-540-44647-8_13",
+        "catalogId": "CL304",
+        "catalogRowAtCheck": 412,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Catalog identifies the original Boneh–Franklin 2001 work without a DOI in column N; reading uses its independently verified conference chapter DOI. No PDF equivalence claim.",
+        "selectionReason": "A foundational comparison application of pairings to identity-based encryption, linked through the related IBE lab. This page implements BLS signing rather than the Boneh–Franklin encryption protocol."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four relevant catalog DOI readings for accumulators, pairing-based signature constructions and STARK commitment/proof components. Original constructions and security-proof sources selected for named layers. Follow-on or comparison protocols are explicit; no cryptanalytic research, hardness assessment or new scientific acceptance credit."
 }
