@@ -8,7 +8,10 @@
     "build": "npm run reading:check && npm run test:publish-request && tsc --noEmit && vite build",
     "check": "tsc --noEmit && npm test",
     "deploy": "gh workflow run pages.yml --repo systemslibrarian/crypto-lab-pairing-gate --ref main",
-    "test": "tsx --test tests/*.test.mjs tests/*.test.ts",
+    "test": "npm run test:python && npm run test:unit --",
+    "test:unit": "tsx --test tests/*.test.mjs tests/*.test.ts && vitest run src/challenge",
+    "test:python": "python3 -B -m unittest discover -s python/tests",
+    "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs",
     "preview": "vite preview",
     "test:a11y": "playwright test",
     "test:mutations": "node scripts/claim-mutations.mjs",
@@ -20,9 +23,11 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
+    "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "tsx": "^4.23.16",
     "typescript": "~7.0.2",
-    "vite": "^8.4.3"
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "@noble/curves": "^2.5.0"

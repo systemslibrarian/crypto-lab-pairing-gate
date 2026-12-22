@@ -1,4 +1,6 @@
+import challengeCssText from 'crypto-lab-hidden-bit/experiments/style.css?inline';
 import cssText from './style.css?inline';
+import { mountPairingGateChallenge } from './student-challenge';
 import {
   MAX_MESSAGE_BYTES,
   OperationEpoch,
@@ -13,7 +15,8 @@ import {
 // render-blocking stylesheet request before first paint.
 {
   const styleEl = document.createElement('style');
-  styleEl.textContent = cssText;
+  // The shared Challenge panel's styles come first, so this lab's own rules can adjust them.
+  styleEl.textContent = `${challengeCssText}\n${cssText}`;
   document.head.appendChild(styleEl);
 }
 
@@ -180,6 +183,8 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   </aside>
   <a class="portfolio-link" href="https://systemslibrarian.github.io/crypto-lab/">← crypto-lab portfolio</a>
 </header>
+
+<aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
 <main id="main-content" tabindex="-1">
 
@@ -465,6 +470,10 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 
 </main>
 
+<!-- The Challenge stands after every exhibit and before the footer. It is drawn once and never
+     again, so a student's program is not lost while the exhibits are used. -->
+<section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+
 <footer>
   <a href="https://systemslibrarian.github.io/crypto-lab/">crypto-lab portfolio</a>
   <p class="related-demos">Related demos:
@@ -620,9 +629,12 @@ pgOut().addEventListener('click', (e) => {
 // Initial compute on first interaction/idle so it never blocks first paint.
 pgOut().innerHTML = '<p class="empty-hint">Drag the sliders above to compute the four pairings.</p>';
 {
-  const kick = () => void pgCompute();
+  // The Challenge waits for this first drawing, which makes the page longer (see mountChallenge).
+  const kick = () => void pgCompute().then(mountChallenge);
   if ('requestIdleCallback' in window)
-    (window as unknown as { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(kick);
+    // The deadline matters: a browser may otherwise never call back, and the Challenge would not appear.
+    (window as unknown as { requestIdleCallback: (cb: () => void, options: { timeout: number }) => void })
+      .requestIdleCallback(kick, { timeout: 1000 });
   else setTimeout(kick, 200);
 }
 
@@ -1400,3 +1412,28 @@ $('#d-defend').addEventListener('click', async () => {
     dOutput().innerHTML = '<p class="error-text">The defense demo failed unexpectedly. Please reset and try again.</p>';
   }
 });
+
+// ============================================================
+// Challenge — the student's own attack in Python
+// ============================================================
+
+/**
+ * Mounted once, after the bilinearity playground has drawn its first result, so that a link
+ * to #challenge or #share= scrolls when the exhibits above have their height.
+ */
+function mountChallenge(): void {
+  const challenge = $('#challenge');
+  mountPairingGateChallenge(challenge);
+
+  // Earlier Challenge links in the Crypto Lab catalog used the first two names.
+  const openChallengeLinks = (): void => {
+    if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+      history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    } else if (location.hash !== '#challenge') {
+      return;
+    }
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  openChallengeLinks();
+  window.addEventListener('hashchange', openChallengeLinks);
+}

@@ -357,7 +357,9 @@ button {
   transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
-button:hover:not(:disabled) {
+/* :where(:not(#challenge *)) leaves the Challenge panel's own buttons alone: they bring their
+   own hover colours, and this rule's dark text on them would not be readable. */
+button:where(:not(#challenge *)):hover:not(:disabled) {
   background: var(--accent);
   color: var(--on-accent);
   border-color: var(--accent);
@@ -1322,3 +1324,58 @@ button.curve-status-dismiss{font:inherit;line-height:1.4;min-height:44px;max-wid
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---------- Student Challenge (the shared panel brings its own styles) ---------- */
+.challenge-callout a {
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent-text);
+  --student-accent-hover: var(--accent-hover);
+  --student-accent-ink: var(--surface);
+  --student-bg: var(--code-bg);
+  --student-bg-raised: var(--surface);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-alt);
+  --student-surface-3: var(--surface-alt);
+  --student-border: var(--border);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text-muted);
+  --student-neutral-bg: var(--surface-alt);
+  --student-ok: var(--success-text);
+  --student-ok-bg: color-mix(in srgb, var(--success) 10%, var(--surface));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warning);
+  --student-warning-bg: color-mix(in srgb, var(--warning) 10%, var(--surface));
+  --student-alarm: var(--error-text);
+  --student-alarm-bg: color-mix(in srgb, var(--error) 10%, var(--surface));
+  --student-alarm-ink: var(--text);
+  --student-mono: 'SF Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  --student-display: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  /* The box of an exhibit: the same border, radius and padding as section.demo-section. */
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  /* The sticky site header must not cover the panel's title when a link opens it. */
+  scroll-margin-top: 5rem;
+}
+#challenge h2 { padding-bottom: 0; border-bottom: 0; }
+
+@media (max-width: 600px) {
+  #challenge { padding: 1rem; }
+}
+
+/* The worked solution is one block of code, not a row of inline snippets. */
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+/* The game record has its own boxes, so its values need no chip of their own. */
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+
+/* Some code fonts draw ->, <= and == as one sign, which a beginner cannot type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }

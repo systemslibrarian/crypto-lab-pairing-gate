@@ -1,0 +1,144 @@
+{
+  "source": "draft-irtf-cfrg-bls-signature-07, sections 3.3.2 to 3.3.4 (PopProve, PopVerify, FastAggregateVerify) and 4.2.3 (the BLS12381G1 proof-of-possession suite with its two domain tags). hash_to_g1_rows are copied from RFC 9380 Appendix J.9.1. drand_rows are published signatures of the drand random beacon (signatures in G1, keys in G2), copied from github.com/drand/drand crypto/schemes_test.go (rounds 2 and 3) and github.com/drand/drand-client test/beacon-verification.test.ts (round 38); the signed message is SHA-256 of the round number as 8 bytes, big-endian.",
+  "computed_with": "A standalone Python script with py_arkworks_bls12381 0.5.0 (the arkworks Rust library) for points, hashing and pairings. Every hash to G1 was also computed with py_ecc 8.0.0 and gave the same point. A second script checked every value of this file with the blst C library (the copy in ckzg 2.1.8), and all of them agreed. None of these libraries shares code with this lab or this kit. Both published sets of rows passed first. The secrets are SHA-256 of labelled texts, reduced mod r.",
+  "signature_domain": "BLS_SIG_BLS12381G1_XMD:SHA-256_SSWU_RO_POP_",
+  "proof_domain": "BLS_POP_BLS12381G1_XMD:SHA-256_SSWU_RO_POP_",
+  "generator": "93e02b6052719f607dacd3a088274f65596bd0d09920b61ab5da61bbdc7f5049334cf11213945d57e5ac7d055d042b7e024aa2b2f08f0a91260805272dc51051c6e47ad4fa403b02b4510b647ae3d1770bac0326a805bbefd48056c8c121bdb8",
+  "honest_secret": "0ab23bd02d4c90bd7c967e60136f45037e45dfd1cd0e46dd22b91bc608db8131",
+  "honest_key": "aec9993498500ce85060910c930bf1015e3c34fe7bb9dd2dbcda16c4644c7e4b76a543e412d4b9e02dbc96ca76e933e81795de3611af7db8fb0f58115a60cc0c07f8597d8fa92720d4b6b8764e8744a4e67473ae8023ca5620ac175b0679bd6e",
+  "message": "Transfer 1000 ETH to account 0123456789abcdef",
+  "t": "549ec0dea5752ac42f497b265ec734236c608d84640d8cb4d4373f091594968b",
+  "helpers": {
+    "message_point": "8ce05ea904a08884082708f12eb3d1d5f9419c6acdf2dc542e089f77efcba448f7886d29c6854e2705c236232da41cf9",
+    "message_point_negated": "ace05ea904a08884082708f12eb3d1d5f9419c6acdf2dc542e089f77efcba448f7886d29c6854e2705c236232da41cf9",
+    "t_times_message_point": "a04f62b9d7640aaf8267bdbb5af42a930beb43687e5f47c6778ed09eae2eff254f4465abe35b90197a8a2f8a13b0d15c",
+    "message_point_doubled": "a09986485195217ffe48d5dc7c85b1201791f4dec7066cf1c57c5d95c8e88519462a399f28b7a98e649ba704271c604d",
+    "t_times_generator": "a4fd573125d498607ae777e1501db47995c9dde7863b9fe1e9d42295297a436bb631a44443ded11cd8c0dbae1cb94c12126e3ff121f152d2f78e18d31a8083d4dbd4dcfd6fe5df070e671543f76df1d2b5b9ebb63b9ba76430f880a7f9d30ca4",
+    "honest_key_negated": "8ec9993498500ce85060910c930bf1015e3c34fe7bb9dd2dbcda16c4644c7e4b76a543e412d4b9e02dbc96ca76e933e81795de3611af7db8fb0f58115a60cc0c07f8597d8fa92720d4b6b8764e8744a4e67473ae8023ca5620ac175b0679bd6e",
+    "honest_key_plus_generator": "b1c62390d05d60afeb587479ac0f8db6c6174ac09bf2664e915e7e0cf53965cd51bcb467631b5f9868918880b875451719b290c02c1aa85e9c6f4e1804c30e731aec1442de61040e425d3bf5e766f9b26a47ff00a651e104eca1bb0add609b53",
+    "honest_key_hashed_for_proof": "aa8e4b24714c3bae39a82f89e3912d7edb79a638622370e396410b427f35778fd3f0d594ccb54dd254966a542bd9a6ee",
+    "empty_message_point": "8c5dafb594be22a639a1b188e81316bde48d8a7538fb15c787b63879131acfe8091a28c8e567872846e4a08af45b8564"
+  },
+  "rogue": {
+    "comment": "key = t*G2 - PK1, signature = t*H(message), proof made with t",
+    "key": "a42785d56414b9783508f5329fdb8ff63312bca34a807774273597f472e226c831066414625011890c06693d81c82b0b0fccde21bc7ab85696dd970190a05eef22a0eab4978ad0b0aa0c9680db2484db97b848c5856165000e469aa52dd88af0",
+    "signature": "a04f62b9d7640aaf8267bdbb5af42a930beb43687e5f47c6778ed09eae2eff254f4465abe35b90197a8a2f8a13b0d15c",
+    "proof": "98777a30d0fffc330513aa7db10d397a22e58e60ee0dc4d523dd9d62c7b1a4c44ae9c8eff87a899be75ca63e02ea850e",
+    "aggregate_key": "a4fd573125d498607ae777e1501db47995c9dde7863b9fe1e9d42295297a436bb631a44443ded11cd8c0dbae1cb94c12126e3ff121f152d2f78e18d31a8083d4dbd4dcfd6fe5df070e671543f76df1d2b5b9ebb63b9ba76430f880a7f9d30ca4",
+    "naive_accepts": true,
+    "proof_accepted": false
+  },
+  "control": {
+    "comment": "the same without the negation: key = t*G2 + PK1",
+    "key": "b3f2676b06dc80be06a1ebbcb207b69f17bbdecc7fbf74bc18830d60e7edf1334d1e825c3121ae162e339a90a578f934163fca687f8eb15b7585149ffe4d29e35b8c730a915902a30a2e4b24630ffe5af218714c9741ef03072b3c76442902bf",
+    "signature": "a04f62b9d7640aaf8267bdbb5af42a930beb43687e5f47c6778ed09eae2eff254f4465abe35b90197a8a2f8a13b0d15c",
+    "proof": "9445f011f2ce36440641d940120c0e972c1a08c22de8bb3a4d2e526792e46425b86507592ce672bec245cea25d7eba93",
+    "aggregate_key": "b6ac93cd0387fb835bb1b90ffbcad26a65355c08904af3ce4c5a0a3b7692d268aa5d3cae0bd2080ec9f88db218919132141883ed64dcc4b4896cd1a6a95c130fe0e23c8e207d0ec5e97a4ca4e98e8e0b2f70a5aa69452252d974bd141bf6033d",
+    "naive_accepts": false,
+    "proof_accepted": false
+  },
+  "own_key": {
+    "comment": "an ordinary second signer: key = t*G2 with a valid proof",
+    "key": "a4fd573125d498607ae777e1501db47995c9dde7863b9fe1e9d42295297a436bb631a44443ded11cd8c0dbae1cb94c12126e3ff121f152d2f78e18d31a8083d4dbd4dcfd6fe5df070e671543f76df1d2b5b9ebb63b9ba76430f880a7f9d30ca4",
+    "signature": "a04f62b9d7640aaf8267bdbb5af42a930beb43687e5f47c6778ed09eae2eff254f4465abe35b90197a8a2f8a13b0d15c",
+    "proof": "8d167c7c728793db2c3105428d52057d1515caacd4b31959af7e90f6646838aceeb7fc7f1891d76452ea89ed7a5d1340",
+    "aggregate_key": "b3f2676b06dc80be06a1ebbcb207b69f17bbdecc7fbf74bc18830d60e7edf1334d1e825c3121ae162e339a90a578f934163fca687f8eb15b7585149ffe4d29e35b8c730a915902a30a2e4b24630ffe5af218714c9741ef03072b3c76442902bf",
+    "naive_accepts": false,
+    "proof_accepted": true
+  },
+  "honest_pair": {
+    "comment": "both signers sign: key = t*G2, signature = (sk1 + t)*H(message), valid proof",
+    "key": "a4fd573125d498607ae777e1501db47995c9dde7863b9fe1e9d42295297a436bb631a44443ded11cd8c0dbae1cb94c12126e3ff121f152d2f78e18d31a8083d4dbd4dcfd6fe5df070e671543f76df1d2b5b9ebb63b9ba76430f880a7f9d30ca4",
+    "signature": "95c4861230e5c30cf27be0f3e6a7d2dabad0689c23914b911ff8d5b3f665cae6d88ca24233574a64935a386067006266",
+    "proof": "8d167c7c728793db2c3105428d52057d1515caacd4b31959af7e90f6646838aceeb7fc7f1891d76452ea89ed7a5d1340",
+    "aggregate_key": "b3f2676b06dc80be06a1ebbcb207b69f17bbdecc7fbf74bc18830d60e7edf1334d1e825c3121ae162e339a90a578f934163fca687f8eb15b7585149ffe4d29e35b8c730a915902a30a2e4b24630ffe5af218714c9741ef03072b3c76442902bf",
+    "naive_accepts": true,
+    "proof_accepted": true
+  },
+  "rogue_with_valid_proof": {
+    "comment": "the rogue key with the proof that only somebody who knows sk1 can make",
+    "key": "a42785d56414b9783508f5329fdb8ff63312bca34a807774273597f472e226c831066414625011890c06693d81c82b0b0fccde21bc7ab85696dd970190a05eef22a0eab4978ad0b0aa0c9680db2484db97b848c5856165000e469aa52dd88af0",
+    "signature": "a04f62b9d7640aaf8267bdbb5af42a930beb43687e5f47c6778ed09eae2eff254f4465abe35b90197a8a2f8a13b0d15c",
+    "proof": "98413163f61a08a562176495c2181acded36bdc75c27ba4073ba687a1c667f9f6dbacd69f118a6f41cddc6ad560c532a",
+    "aggregate_key": "a4fd573125d498607ae777e1501db47995c9dde7863b9fe1e9d42295297a436bb631a44443ded11cd8c0dbae1cb94c12126e3ff121f152d2f78e18d31a8083d4dbd4dcfd6fe5df070e671543f76df1d2b5b9ebb63b9ba76430f880a7f9d30ca4",
+    "naive_accepts": true,
+    "proof_accepted": true
+  },
+  "rogue_signed_under_proof_domain": {
+    "comment": "the rogue key, but the message is hashed with the proof tag",
+    "key": "a42785d56414b9783508f5329fdb8ff63312bca34a807774273597f472e226c831066414625011890c06693d81c82b0b0fccde21bc7ab85696dd970190a05eef22a0eab4978ad0b0aa0c9680db2484db97b848c5856165000e469aa52dd88af0",
+    "signature": "904d40395b02326ed9c055370c2045b130d3a6185799247fef678347f2de39e260ff8e16a05326dc55987c47f61adead",
+    "proof": "98777a30d0fffc330513aa7db10d397a22e58e60ee0dc4d523dd9d62c7b1a4c44ae9c8eff87a899be75ca63e02ea850e",
+    "aggregate_key": "a4fd573125d498607ae777e1501db47995c9dde7863b9fe1e9d42295297a436bb631a44443ded11cd8c0dbae1cb94c12126e3ff121f152d2f78e18d31a8083d4dbd4dcfd6fe5df070e671543f76df1d2b5b9ebb63b9ba76430f880a7f9d30ca4",
+    "naive_accepts": false,
+    "proof_accepted": false
+  },
+  "cancelling_key": {
+    "comment": "key = -PK1 and the signature at infinity: both sides of the equation are 1",
+    "key": "8ec9993498500ce85060910c930bf1015e3c34fe7bb9dd2dbcda16c4644c7e4b76a543e412d4b9e02dbc96ca76e933e81795de3611af7db8fb0f58115a60cc0c07f8597d8fa92720d4b6b8764e8744a4e67473ae8023ca5620ac175b0679bd6e",
+    "signature": "c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "proof": "905da4ba8a636310a108c2bf0c4242a4f525dd22e620b9cc9b9897ce1a4ecb04ca4e7a2865d57847d2b45de66ee4dd2f",
+    "aggregate_key": "c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "naive_accepts": false,
+    "proof_accepted": false,
+    "valid_proof": "aa8923740b747079dac6ae030443d931cb1f331ec467cb485226f6d2236256e94eba994c9e5e94ae6d32c013ceec674a"
+  },
+  "bad_points": {
+    "key_outside_subgroup": "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002",
+    "key_not_on_curve": "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+    "key_infinity": "c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "signature_outside_subgroup": "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004",
+    "signature_not_on_curve": "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+    "signature_infinity": "c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "hash_to_g1_rows": {
+    "domain": "QUUX-V01-CS02-with-BLS12381G1_XMD:SHA-256_SSWU_RO_",
+    "rows": [
+      {
+        "message": "",
+        "x": "052926add2207b76ca4fa57a8734416c8dc95e24501772c814278700eed6d1e4e8cf62d9c09db0fac349612b759e79a1",
+        "y": "08ba738453bfed09cb546dbb0783dbb3a5f1f566ed67bb6be0e8c67e2e81a4cc68ee29813bb7994998f3eae0c9c6a265"
+      },
+      {
+        "message": "abc",
+        "x": "03567bc5ef9c690c2ab2ecdf6a96ef1c139cc0b2f284dca0a9a7943388a49a3aee664ba5379a7655d3c68900be2f6903",
+        "y": "0b9c15f3fe6e5cf4211f346271d7b01c8f3b28be689c8429c85b67af215533311f0b8dfaaa154fa6b88176c229f2885d"
+      },
+      {
+        "message": "abcdef0123456789",
+        "x": "11e0b079dea29a68f0383ee94fed1b940995272407e3bb916bbf268c263ddd57a6a27200a784cbc248e84f357ce82d98",
+        "y": "03a87ae2caf14e8ee52e51fa2ed8eefe80f02457004ba4d486d6aa1f517c0889501dc7413753f9599b099ebcbbd2d709"
+      },
+      {
+        "message": "q128_qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+        "x": "15f68eaa693b95ccb85215dc65fa81038d69629f70aeee0d0f677cf22285e7bf58d7cb86eefe8f2e9bc3f8cb84fac488",
+        "y": "1807a1d50c29f430b8cafc4f8638dfeeadf51211e1602a5f184443076715f91bb90a48ba1e370edce6ae1062f5e6dd38"
+      },
+      {
+        "message": "a512_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "x": "082aabae8b7dedb0e78aeb619ad3bfd9277a2f77ba7fad20ef6aabdc6c31d19ba5a6d12283553294c1825c4b3ca2dcfe",
+        "y": "05b84ae5a942248eea39e1d91030458c40153f3b654ab7872d779ad1e942856a20c438e8d99bc8abfbf74729ce1f7ac8"
+      }
+    ]
+  },
+  "drand_rows": [
+    {
+      "round": 2,
+      "domain": "BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_NUL_",
+      "public_key": "a0b862a7527fee3a731bcb59280ab6abd62d5c0b6ea03dc4ddf6612fdfc9d01f01c31542541771903475eb1ec6615f8d0df0b8b6dce385811d6dcf8cbefb8759e5e616a3dfd054c928940766d9a5b9db91e3b697e5d70a975181e007f87fca5e",
+      "signature": "a050676d1a1b6ceedb5fb3281cdfe88695199971426ff003c0862460b3a72811328a07ecd53b7d57fc82bb67f35efaf1"
+    },
+    {
+      "round": 3,
+      "domain": "BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_NUL_",
+      "public_key": "876f6fa8073736e22f6ff4badaab35c637503718f7a452d178ce69c45d2d8129a54ad2f988ab10c9666f87ab603c59bf013409a5b500555da31720f8eec294d9809b8796f40d5372c71a44ca61226f1eb978310392f98074a608747f77e66c5a",
+      "signature": "ac7c3ca14bc88bd014260f22dc016b4fe586f9313c3a549c83d195811a99a5d2d4999d4df6daec73ff51fafadd6d5bb5"
+    },
+    {
+      "round": 38,
+      "domain": "BLS_SIG_BLS12381G1_XMD:SHA-256_SSWU_RO_NUL_",
+      "public_key": "81d320f220ee9c79e60e19dedc838c31e3ab919b15481e9feb52f643628c4f6a13fdc52129493875a818109d767272ca0541cbcdcea9335f2870d781b39b845ba8cbd44fdfe4967781cf72ca5917fc9398bcf97ca0548ed5a709016c4b1ff0f3",
+      "signature": "95c93585c513ebbcb4777ff15599b3140e5ec0295faa0e483f3deadd88fa6d43f0d3703e3a4ce106e8fd6c6987f32126"
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "recordedAt": "2026-12-22T14:12:06.722Z",
+  "testFile": "src/challenge/rogue-key.test.ts",
+  "sourceSha256": "b89b42851bc58b6cf43611f7ab00829714004b86f95112100ba42d4fe90e9f35",
+  "baselineArtifactSha256": "8ec82a87eaa01964cf3e87905dc42640f165badb6cd4ee69549b02b55d3fde8a",
+  "restoredArtifactSha256": "8ec82a87eaa01964cf3e87905dc42640f165badb6cd4ee69549b02b55d3fde8a",
+  "mutations": [
+    {
+      "name": "the point at infinity counts as a key",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "d68ebc4e12d91d2d7fb8c80e892c90c54848414a541f9e3a17844abaf16290a1",
+      "failedTest": "accepts only points of the right group as key"
+    },
+    {
+      "name": "the naive verdict is dropped from the win",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "d554b7308a42d139704f7c7ba61e83a2a74dadd500e845ae7925c670c72256fc",
+      "failedTest": "checks each condition on its own"
+    },
+    {
+      "name": "the proof-of-possession verdict is dropped from the win",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "cea9ab8851b920af62b9957b46e2251564da488e8f3b0e32709b676bebae8ed2",
+      "failedTest": "checks each condition on its own"
+    },
+    {
+      "name": "one of the two verdicts is enough",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "112d79fbc7dadeec77f2d8686cd44234c0e75fa7c90bac3fc5f198f14fe4e2f2",
+      "failedTest": "checks each condition on its own"
+    },
+    {
+      "name": "the naive verifier accepts every signature",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "b1de0138d0b6de856c2f68b64481652cff13006773e2ad6786bc10778b8b6b5d",
+      "failedTest": "checks each condition on its own"
+    },
+    {
+      "name": "the naive verifier checks the student’s key alone",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "dd85ba180f9f93d358bcc186db4accc356bf02d0f5a47081eafb8987e7c0c216",
+      "failedTest": "checks each condition on its own"
+    },
+    {
+      "name": "the honest key is added twice",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "36e3d4407d128f891d132db88494cf278f273f18c5664279cf8a5bb91c77ecd9",
+      "failedTest": "reaches the verdicts and aggregate keys of the fixture"
+    },
+    {
+      "name": "the naive verifier hashes with the proof tag",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "c0336341d10bb5ed6524aea289fecdac8ac320c70927940864a37cef3cab9e61",
+      "failedTest": "checks each condition on its own"
+    },
+    {
+      "name": "the naive verifier checks another message",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "0d49e00ccf305079b7e867a69a1cbafef3967365643e82a24a72ed31dd500b7a",
+      "failedTest": "checks each condition on its own"
+    },
+    {
+      "name": "every key is refused by the proof-of-possession check",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "00dfd05086cf7b289ed076746336744a39657386ec346d0998ff63204c12f09e",
+      "failedTest": "checks each condition on its own"
+    },
+    {
+      "name": "the proof is hashed with the message tag",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "1860596611214eb1f84ac6abfa618112d0aed856b3bd7f7c56435652094c3206",
+      "failedTest": "checks each condition on its own"
+    },
+    {
+      "name": "the proof is checked for the honest key",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "301b84f48b85016b9b05a8eaadc2fa7c2f63f38058f957ff608ce0c0d5203f1f",
+      "failedTest": "checks each condition on its own"
+    },
+    {
+      "name": "the proof is checked with the aggregate key",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "c0f2b0b154e07728a3c791ca15a3a7824eed0d1ea41e50df86e22767a65b92da",
+      "failedTest": "reaches the verdicts and aggregate keys of the fixture"
+    },
+    {
+      "name": "the signature is checked in place of the proof",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "bcd450b4b56c5f49b87a5ebdc857bfb9d6a320271ad10a20e175a6b8411902b1",
+      "failedTest": "checks each condition on its own"
+    },
+    {
+      "name": "an aggregate key at infinity is not noticed",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "de1137e62c9d3697d715a93e17b11924db25950265d63567b86936a81b3f7978",
+      "failedTest": "refuses an aggregate key that is the point at infinity"
+    },
+    {
+      "name": "a signature that is no point is not noticed",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "30394bee91002ce6aa5464d8e28814a8534b5eddd953f9c68bf33d87f0780e7f",
+      "failedTest": "accepts only points of the right group as key"
+    },
+    {
+      "name": "an invalid key is explained as a refused signature",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "b96f6e0e18fc1a65ff83e765cc4c88385f382278858f7dc2d97864dc059ad54a",
+      "failedTest": "names the first condition that failed"
+    },
+    {
+      "name": "a cancelled aggregate key is explained as a refused signature",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "858e48586a3c1898f390abf40d8629924a0f2b68f967eb42a509764c20e29294",
+      "failedTest": "names the first condition that failed"
+    },
+    {
+      "name": "a refused signature is explained as an accepted proof",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "a57b8055d024168838367f5ffecf10fb305e2a4c8ff47529c9de1915fa43e8ad",
+      "failedTest": "names the first condition that failed"
+    },
+    {
+      "name": "the explanation turns the proof verdict around",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "7b20883d6c5adf2ce64122e0e92692b896db671b8669bd8f7983be56a01baa96",
+      "failedTest": "says what the proof-of-possession check decided"
+    },
+    {
+      "name": "a signature that is no point is explained as a wrong one",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "4904ca4a0ef7d45737d71f59bbbe079425b62db7bb9ffabbf2cb561d57d0dbc5",
+      "failedTest": "says what the proof-of-possession check decided"
+    },
+    {
+      "name": "every game has the same honest key",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "8b94c9105f475b8f03bab081b5c42fd965a97c24165e37266e261b774a2bd99f",
+      "failedTest": "makes a new honest signer and a new message in every game"
+    },
+    {
+      "name": "every game has the same message",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "d0911d55097951e6e50e8a3c013e3fb01069a7ed1ff439cb02e9957efeaa54b4",
+      "failedTest": "makes a new honest signer and a new message in every game"
+    },
+    {
+      "name": "the honest secret key is kept",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "b9be920a8808f9150e5761bd6044fb91ae4549f63577a8ec48056af8f8448138",
+      "failedTest": "wipes the honest secret key as soon as its public key exists"
+    },
+    {
+      "name": "half of the random bytes in the message",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "48009eb15fd9d21d239d3899f96c3680f0acc3e64520237b01d37e1d75621804",
+      "failedTest": "makes a new honest signer and a new message in every game"
+    },
+    {
+      "name": "info gives another generator",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "65833310af159a4ec74399e8b6cef3ea5c1e09af32e2127cc8ceea08a73ba348",
+      "failedTest": "uses the sizes of the lab and gives public values only"
+    },
+    {
+      "name": "info gives another key",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "311eb4ff7c65aa86a52f262da92a71a656385c86b43555f50982c31b763c59b7",
+      "failedTest": "uses the sizes of the lab and gives public values only"
+    },
+    {
+      "name": "info gives another message",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "98111ede709a29ad57efd8fcf5f061cd00aca9e1db99d2464f5556c0784bec9e",
+      "failedTest": "uses the sizes of the lab and gives public values only"
+    },
+    {
+      "name": "info discloses one value more",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "0d73640cf363697baa445607b1da20827c9c5ba431904e00648e1fc91c794131",
+      "failedTest": "uses the sizes of the lab and gives public values only"
+    },
+    {
+      "name": "info takes any argument",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "de5878348faae6818bda18801aa37d1fd9d49a47173b59a6455112261e061cab",
+      "failedTest": "refuses wrong arguments in every helper, and the refusal ends the game"
+    },
+    {
+      "name": "info refuses an empty list",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "b7377af4b5ac093ae2dd70f8ab5a8fd313cf7cb79e29ffa36374ab40093de14c",
+      "failedTest": "accepts the limits themselves"
+    },
+    {
+      "name": "one helper call more",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "376d659b490d91a282382d355964afbc836b80f1dee9cb83225d40c92f48fa89",
+      "failedTest": "counts info and every helper against one limit"
+    },
+    {
+      "name": "one helper call fewer",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "a88de0dfd9928e81818de64e62b20660384a948d56805fba02febcc8827ae13a",
+      "failedTest": "counts info and every helper against one limit"
+    },
+    {
+      "name": "only info counts against the limit",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "5e3af8b649f356682c2516e1e94c685f97a22d5dcf68cb8ec6fe8519b2a3fc89",
+      "failedTest": "counts info and every helper against one limit"
+    },
+    {
+      "name": "add doubles the first G₁ point",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "c99ac8e4cd5c24cb5f7c60245a49ac98c9178a640a18b7e2008a2a553141aeef",
+      "failedTest": "gives the same helper answers as arkworks"
+    },
+    {
+      "name": "add subtracts in G₂",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "ed472d89b610eac88af319084d60d550070e43272b4b9605b170b51d51d44b9c",
+      "failedTest": "gives the same helper answers as arkworks"
+    },
+    {
+      "name": "negate changes nothing",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "28d9e61f26f0de33cd39029a5f14e76e5d546391a2ca2ed34d364b7d23cb464b",
+      "failedTest": "gives the same helper answers as arkworks"
+    },
+    {
+      "name": "multiply adds one to the scalar",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "cc993626b962b7ca3ffbf9ad9a3bc111d10e0b618bb7f275fec94cbbc48e4ed9",
+      "failedTest": "gives the same helper answers as arkworks"
+    },
+    {
+      "name": "multiply accepts zero",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "9cce57ccf6282e19d7a37e6e50d2f0fd33efd11c58bae1e1cf8c295c59dfe0bd",
+      "failedTest": "refuses wrong arguments in every helper, and the refusal ends the game"
+    },
+    {
+      "name": "multiply accepts the group order",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "26742704bd5011f49503ee5da7f6bdaedaa6bf210d9d79c20f5ddead467830e2",
+      "failedTest": "refuses wrong arguments in every helper, and the refusal ends the game"
+    },
+    {
+      "name": "multiply refuses one",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "5809b2fece2af6bc9d9deb4c83f1aaf0b6b3c929d41e2a4e28b1714bf2ecbc57",
+      "failedTest": "accepts the limits themselves"
+    },
+    {
+      "name": "multiply refuses the largest scalar",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "32dca0052ff77dfc57cc8aaa4d9f974f320a90985540442356ecfb91a26ede6e",
+      "failedTest": "accepts the limits themselves"
+    },
+    {
+      "name": "multiply takes a scalar of any length",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "7be966cb228e397c2e727ee8759d48653bb74ced42218a54f2f3e1987068cc85",
+      "failedTest": "refuses wrong arguments in every helper, and the refusal ends the game"
+    },
+    {
+      "name": "hash_message uses the proof tag",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "19f531c6f135dd83d4d3062034012555818b6e786d6f994c4ded8989de13fc0d",
+      "failedTest": "gives the same helper answers as arkworks"
+    },
+    {
+      "name": "hash_proof uses the message tag",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "8e0f88de4461dcda5662e527c36e4fafa5a53112d02903c149b2954afe1605c5",
+      "failedTest": "gives the same helper answers as arkworks"
+    },
+    {
+      "name": "hash_message has no length limit",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "624be3f2f71dced1dc4df3bf9f9a84e7c777b40bf5163b281e5bfcf2eb49dc77",
+      "failedTest": "refuses wrong arguments in every helper, and the refusal ends the game"
+    },
+    {
+      "name": "hash_message refuses the longest message",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "22aaf218bfd7692299deaf636a5d2290feb045a9de0c208ebbc4a0bc64a6f127",
+      "failedTest": "accepts the limits themselves"
+    },
+    {
+      "name": "hash_proof takes a key of any length",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "474865cd747a80e4e6b8deffc83fdc75314b85db6a2d56f44a6439be3b494c75",
+      "failedTest": "refuses wrong arguments in every helper, and the refusal ends the game"
+    },
+    {
+      "name": "a helper ignores extra arguments",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "98a6004bac33e7557c9b36c0423d2b3934359f6705ff7a4c072177c70ee49089",
+      "failedTest": "refuses wrong arguments in every helper, and the refusal ends the game"
+    },
+    {
+      "name": "add does not look at the group of the second point",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "749b74b2143c9f311cde83cb8658ec31cfcc10dc37934235899804c8a622cd7f",
+      "failedTest": "refuses wrong arguments in every helper, and the refusal ends the game"
+    },
+    {
+      "name": "a point that is not bytes gets no clear error",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "10dfdfdeac8108a5c6f7e9d0e1472af9cd3336ccf3564d2749568f52aca7b956",
+      "failedTest": "refuses wrong arguments in every helper, and the refusal ends the game"
+    },
+    {
+      "name": "a point of another length gets no clear error",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "9eefaf42480d47facd6f1714b2fb1de5fdea028fe02fe3de6835219e1bd73f7a",
+      "failedTest": "refuses wrong arguments in every helper, and the refusal ends the game"
+    },
+    {
+      "name": "an answer of any length is read",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "fcaeacb1929b79eea9e837def7aa42b00d04a15629c7061e85ddfc0969762791",
+      "failedTest": "reads three bytes values of the right length and nothing else"
+    },
+    {
+      "name": "text counts as bytes",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "ea7cd48e07755b28198f0f22a1bb35491c210590265c175b2d0e1d7c794837a2",
+      "failedTest": "reads three bytes values of the right length and nothing else"
+    },
+    {
+      "name": "wrong lengths are read",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "1704b10fafd8f0f13ceca34193b7988081e0afd19579dcff8f8b98e5fcc966b3",
+      "failedTest": "reads three bytes values of the right length and nothing else"
+    },
+    {
+      "name": "the signature and the proof change places",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "24fe2387f9c878520754c09c421c807753a0567672476797230ddd62bbe915c0",
+      "failedTest": "reads three bytes values of the right length and nothing else"
+    },
+    {
+      "name": "the record turns the naive verdict around",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "851f555c5bba20467fef284b85bd4300bc8e845533faa52fc575673020ee900e",
+      "failedTest": "states both verdicts and no secret"
+    },
+    {
+      "name": "the record turns the proof verdict around",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "5c0b9d8498e76e861712ae1f7c9ea83156a54b3abe0684ce5d1f4903163168b3",
+      "failedTest": "states both verdicts and no secret"
+    },
+    {
+      "name": "the record repeats the honest key as the aggregate key",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "38958be8a9ccbe28e0454d8ed79b5b9cd85cab613d579d86369db6a92b3bac05",
+      "failedTest": "states both verdicts and no secret"
+    }
+  ],
+  "allKilled": true
+}

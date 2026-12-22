@@ -20,7 +20,7 @@ The **New York Times** reported on 7 December that an unnamed source described a
 
 ## What It Is
 
-crypto-lab-pairing-gate implements the minimal-signature-size Proof-of-Possession BLS ciphersuite over BLS12-381, with 48-byte G1 signatures and 96-byte G2 public keys. A bilinear pairing `e: G1 × G2 → GT` satisfies `e(aP, bQ) = e(P, Q)^(ab)` and makes the signature verification equation possible. For same-message aggregation, collecting n signatures and public keys takes O(n) point additions; the resulting constant-size aggregate has a final verification equation with two pairing terms. The live aggregate is an honest-key classroom example whose keys are generated internally; production use of the draft's proof-of-possession scheme requires validated inputs and a valid proof for every participant before the fast aggregate check. The original BLS construction proves signature security from a computational Diffie-Hellman variant in a random-oracle model, while the current CFRG specification remains an Internet-Draft. BLS12-381 is a type-3 pairing, so G1 and G2 are distinct and are not interchangeable even though separately specified ciphersuites can reverse their roles. It targets roughly 128-bit classical security and has no post-quantum security because Shor's algorithm breaks the underlying discrete-log problem.
+crypto-lab-pairing-gate implements the minimal-signature-size Proof-of-Possession BLS ciphersuite over BLS12-381, with 48-byte G1 signatures and 96-byte G2 public keys. A bilinear pairing `e: G1 × G2 → GT` satisfies `e(aP, bQ) = e(P, Q)^(ab)` and makes the signature verification equation possible. For same-message aggregation, collecting n signatures and public keys takes O(n) point additions; the resulting constant-size aggregate has a final verification equation with two pairing terms. The live aggregate is an honest-key classroom example whose keys are generated internally; production use of the draft's proof-of-possession scheme requires validated inputs and a valid proof for every participant before the fast aggregate check. The original BLS construction proves signature security from a computational Diffie-Hellman variant in a random-oracle model, while the current CFRG specification remains an Internet-Draft. BLS12-381 is a type-3 pairing, so G1 and G2 are distinct and are not interchangeable even though separately specified ciphersuites can reverse their roles. It targets roughly 128-bit classical security and has no post-quantum security because Shor's algorithm breaks the underlying discrete-log problem. After the exhibits, a Python Challenge lets students write the rogue-key attack themselves and measure how often it works: they publish their key last and sign alone for a set that includes an honest signer, and then the proof-of-possession check refuses their key.
 
 **December 2026 scope.** **OFFICIAL ACTION:** the Ethereum Foundation's BN254 advisory includes attackers using ordinary computers. **NOT NAMED:** BLS12-381 is not named as affected in that warning or the AI labs' joint statement. Its classical security target is a design goal, not a guarantee of present security. The dated notice above records the separate policy and advisory facts.
 
@@ -45,6 +45,19 @@ Generate BLS keypairs, sign messages, and verify signatures using real BLS12-381
 4. **Aggregation** — a signer-count slider (2–100) generates all keypairs and signatures, then a mechanism diagram shows the O(n) point-addition sums σ_agg and PK_agg before the final two-term pairing equation. Changing the count or message retires in-flight work so an old result cannot regain authority.
 5. **Rogue-key attack & defenses** — a live naive-aggregation forgery, then a proof under the CFRG draft's distinct `BLS_POP_…` domain rejects the rogue key, plus message augmentation and hash-to-scalar defenses.
 6. **Where pairings appear** — production deployments (Ethereum, Zcash, DFINITY, Filecoin) and a size comparison table, with a note explaining the short-signature variant tradeoff (48-byte signatures in G₁, 96-byte keys in G₂).
+7. **Challenge** — a Python workspace in the page where you write the rogue-key attack of exhibit 5 yourself and measure it on fresh games.
+
+## Challenge: publish a rogue key and sign alone
+
+The last part of the page is a Python workspace (Forge, Advanced). Your program `def forge(oracle) -> tuple[bytes, bytes, bytes]:` runs in the page, once per game, from a fresh start. [MuSig Gate](https://systemslibrarian.github.io/crypto-lab-musig-gate/#challenge) has the same idea for Schnorr signatures.
+
+- **What it receives.** `oracle.info()` returns `generator` (the generator of G₂, 96 bytes), `honest_key` (the honest signer's public key PK₁, 96 bytes) and `message` (bytes). Every game makes a new honest key pair and a new message, and wipes the honest secret key as soon as PK₁ exists. The honest signer signs nothing.
+- **Helpers.** `oracle.add(p, q)`, `oracle.negate(p)`, `oracle.multiply(scalar, p)`, `oracle.hash_message(message)` and `oracle.hash_proof(public_key)` call the lab's own curve library. Points are compressed bytes, 48 for G₁ and 96 for G₂. A scalar is 32 bytes, big-endian. All helpers are free, up to 64 calls per game with `oracle.info()` included.
+- **What it returns.** `return rogue_key, signature, proof`: your public key PK₂, published last (96 bytes), one signature on the message (48 bytes) and a proof of possession for PK₂ (48 bytes).
+- **How a game is won.** PK₂ must be a point in G₂ and not the point at infinity. The naive verifier, which adds PK₁ + PK₂ and checks one signature, must accept. The proof-of-possession check must refuse PK₂. It refuses every wrong proof, so the refusal alone does not show that the defence works; the panel asks the student why no valid proof can be made. Both checks use the same library calls as exhibit 5. A wrong shape, a wrong length, a wrong helper argument or a 65th call ends the game as an error, never as a win.
+- **Predicted results.** The worked solution publishes `t · G₂ − PK₁` and signs with `t`: it wins every game (10 of 10). The starter publishes an ordinary key of its own, and the control is the solution without the negation. Both lose every game: their aggregate key has the secret key `sk₁ + t` or `2·sk₁ + t`, not `t`. A program without the idea would have to forge a BLS signature of the honest signer, so its chance is negligible.
+- **The Python kit** (`pairing-gate-python-kit.zip`, built from `python/`) plays the same game on your own computer with Python 3.10 or newer: `python3 run_game.py starters/rogue_key.py`. Its `oracle.py` and `labkit/bls12381.py` are a separate Python version of the game, with the pairing in plain Python for this classroom game only.
+- **The fixture** `python/fixtures/rogue-key.json` was computed with the arkworks Rust library, and every hash was computed again with py_ecc. A later check of every value with the blst C library gave the same results. It also holds the five published hash-to-curve results of RFC 9380 Appendix J.9.1 and three published signatures of the drand random beacon. The page tests and the kit tests both reproduce it.
 
 ## What Can Go Wrong
 
@@ -79,6 +92,20 @@ signature and proof-of-possession domains from
 the pairing identity, aggregate verification, rogue-key rejection, input bounds,
 and stale-operation retirement. CI additionally enforces workflow policy,
 mutation evidence, the production build, and browser accessibility and behavior.
+
+## Build & Verify
+
+```bash
+npm run check                     # types, then every unit test
+npm run build                     # reading list, types and production build
+npm run test:a11y                 # every browser test, in Chromium
+npm run test:mutations            # deliberate mistakes in the exhibits
+npm run test:challenge-mutations  # deliberate mistakes in the Challenge
+```
+
+- `npm test` runs the 12 tests of the Python kit (`npm run test:python`), then `npm run test:unit`: the 14 tests in `tests/` with `tsx`, and after them the 18 Challenge tests in `src/challenge/` with Vitest.
+- `npm run test:a11y` runs all 28 browser tests. 15 of them are in `e2e/challenge.spec.ts`: they run the starter, the control and the solution in the page's own Python, programs that break a rule, shared links and axe at three widths. The accessibility gate also scans a finished and a stopped Challenge.
+- `npm run test:challenge-mutations` applies the 59 deliberate mistakes in `scripts/challenge-mutations.mjs` one at a time and requires the named test to fail for each. `mutation-evidence-challenge.json` records the last complete run.
 
 ## Curve status sources
 

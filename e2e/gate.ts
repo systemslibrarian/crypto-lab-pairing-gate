@@ -102,7 +102,11 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // into a named failure naming the locator.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  await page.addInitScript((t) => {
+    // The Challenge runs Python in a sandboxed frame, which has no localStorage.
+    if (window.top !== window) return;
+    localStorage.setItem('theme', t);
+  }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -126,6 +130,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   await expect(page.locator('#b-verdict')).toBeEmpty();
   await expect(page.locator('#c-sign')).toBeDisabled();
   await expect(page.locator('#d-output')).toBeEmpty();
+  // The Challenge panel is mounted after the first bilinearity result.
+  await expect(page.locator('#student-run')).toBeVisible();
 
   await settle(page);
   await expectNotBlank(page, `${theme} first paint`);
@@ -467,4 +473,20 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.locator('#d-reset').click();
   await expect(page.locator('#d-defend')).toBeDisabled();
   await scan(page, `${theme} / section D reset`);
+
+  // ── Challenge: a finished batch with every disclosure open, then a run that stops on an error ──
+  // Neither program prints anything, so the panel's empty output box stays hidden.
+  for (const summary of await page.locator('#challenge details > summary').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await page.locator('#student-share').click();
+  await expect(page.locator('#student-share-link')).toBeVisible();
+  await scan(page, `${theme} / Challenge finished, every disclosure open`);
+
+  await page.locator('#student-code').fill('def forge(oracle) -> tuple[bytes, bytes, bytes]:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scan(page, `${theme} / Challenge stopped on an error`);
 }
