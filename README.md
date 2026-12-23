@@ -112,13 +112,6 @@ npm run test:challenge-mutations  # deliberate mistakes in the Challenge
 - [Curve status · Dec 2026 — shared dated notice and source links](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md).
 - [Ethereum Foundation, BN254 security warning (6 December 2026)](https://blog.ethereum.org/2026/12/06/bn254-security-warning) — **OFFICIAL ACTION**; BLS12-381 is **NOT NAMED** in this warning.
 
-## Related Demos
-
-- [crypto-lab-ibe-gate](https://systemslibrarian.github.io/crypto-lab-ibe-gate/) — Boneh-Franklin identity-based encryption over the same BLS12-381 pairing.
-- [crypto-lab-frost-threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) — threshold signatures (FROST over Ed25519).
-- [crypto-lab-ed25519-forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/) — Ed25519 EdDSA, the fast single-signer alternative to BLS.
-- [crypto-lab-zk-proof-lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/) — Groth16 and Schnorr ZK proofs.
-
 ---
 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
@@ -139,11 +132,29 @@ npm run test:challenge-mutations  # deliberate mistakes in the Challenge
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **BLS signature construction.** Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. ASIACRYPT 2001, pp. 514–532, 2001. [doi:10.1007/3-540-45682-1_30](https://doi.org/10.1007/3-540-45682-1_30). The original short-signature construction paper.
 - **Hash-to-curve component.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). The mapping and interoperability specification for the local hash-to-curve component.
 - **Original aggregate-signature construction.** Dan Boneh, Craig Gentry, Ben Lynn, Hovav Shacham. Aggregate and Verifiably Encrypted Signatures from Bilinear Maps. EUROCRYPT 2003, LNCS 2656, pp. 416–432, 2003. [doi:10.1007/3-540-39200-9_26](https://doi.org/10.1007/3-540-39200-9_26). The original aggregate-signature construction grounds the aggregation lesson. Its original model is distinct from the current proof-of-possession ciphersuite; the lab’s stated input-validation and proof requirements remain necessary.
+- **Rogue-key attacks and proofs of possession.** Thomas Ristenpart, Scott Yilek. The Power of Proofs-of-Possession: Securing Multiparty Signatures against Rogue-Key Attacks. EUROCRYPT 2007, pp. 228–245, 2007. [doi:10.1007/978-3-540-72540-4_13](https://doi.org/10.1007/978-3-540-72540-4_13). Rogue-key attacks on multiparty signatures and the proof-of-possession defence, in which each signer proves it knows the secret key behind the public key it registers: the attack of Section D and the Challenge, and the defence that refuses the Challenge's rogue key.
+- **Rogue-key-resistant BLS multi-signatures.** Dan Boneh, Manu Drijvers, Gregory Neven. Compact Multi-Signatures for Smaller Blockchains. ASIACRYPT 2018, LNCS 11273, pp. 435–464, 2018. [doi:10.1007/978-3-030-03329-3_15](https://doi.org/10.1007/978-3-030-03329-3_15). BLS multi-signatures for blockchains that resist rogue keys without proofs of possession by weighting each public key with a hash of the whole key set, the approach of the third defence in Section D3.
+- **Pairing reduction of elliptic-curve discrete logs.** Alfred J. Menezes, Tatsuaki Okamoto, Scott A. Vanstone. Reducing Elliptic Curve Logarithms to Logarithms in a Finite Field. STOC 1991, pp. 80–89, 1991. [doi:10.1145/103418.103434](https://doi.org/10.1145/103418.103434). Uses the Weil pairing to move an elliptic-curve discrete logarithm into the multiplicative group of an extension field, where subexponential index-calculus methods apply when the embedding degree k is small; the reason Section A4 lists the embedding degree beside the field size.
+- **Key sizes for pairing-friendly curves.** Razvan Barbulescu, Sylvain Duquesne. Updating Key Size Estimations for Pairings. Journal of Cryptology 32(4), pp. 1298–1336, 2019. [doi:10.1007/s00145-018-9280-5](https://doi.org/10.1007/s00145-018-9280-5). Revises the key sizes that pairing-friendly curves need after progress in number field sieve attacks on discrete logarithms in the pairing's target field, the background to Section A4's approximately 128-bit classical target, which the lab calls a design goal rather than a guarantee.
 - **Identity-based encryption comparison.** Dan Boneh, Matt Franklin. Identity-Based Encryption from the Weil Pairing. CRYPTO 2001, LNCS 2139, pp. 213–229, 2001. [doi:10.1007/3-540-44647-8_13](https://doi.org/10.1007/3-540-44647-8_13). A foundational comparison application of pairings to identity-based encryption, linked through the related IBE lab. This page implements BLS signing rather than the Boneh–Franklin encryption protocol.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [IBE Gate](https://systemslibrarian.github.io/crypto-lab-ibe-gate/)
+- [MuSig Gate](https://systemslibrarian.github.io/crypto-lab-musig-gate/)
+- [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/)
+- [Ed25519 Forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/)
+- [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/)
+
+<!-- END GENERATED RELATED DEMOS -->

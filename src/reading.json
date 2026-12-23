@@ -24,6 +24,38 @@
     "note": "The original aggregate-signature construction grounds the aggregation lesson. Its original model is distinct from the current proof-of-possession ciphersuite; the lab’s stated input-validation and proof requirements remain necessary."
   },
   {
+    "label": "Rogue-key attacks and proofs of possession",
+    "citation": "Thomas Ristenpart, Scott Yilek. The Power of Proofs-of-Possession: Securing Multiparty Signatures against Rogue-Key Attacks. EUROCRYPT 2007, pp. 228–245, 2007.",
+    "doi": "10.1007/978-3-540-72540-4_13",
+    "catalogId": "EP2007-0264",
+    "checkedUtc": "2026-12-23",
+    "note": "Rogue-key attacks on multiparty signatures and the proof-of-possession defence, in which each signer proves it knows the secret key behind the public key it registers: the attack of Section D and the Challenge, and the defence that refuses the Challenge's rogue key."
+  },
+  {
+    "label": "Rogue-key-resistant BLS multi-signatures",
+    "citation": "Dan Boneh, Manu Drijvers, Gregory Neven. Compact Multi-Signatures for Smaller Blockchains. ASIACRYPT 2018, LNCS 11273, pp. 435–464, 2018.",
+    "doi": "10.1007/978-3-030-03329-3_15",
+    "catalogId": "EP2018-0483",
+    "checkedUtc": "2026-12-23",
+    "note": "BLS multi-signatures for blockchains that resist rogue keys without proofs of possession by weighting each public key with a hash of the whole key set, the approach of the third defence in Section D3."
+  },
+  {
+    "label": "Pairing reduction of elliptic-curve discrete logs",
+    "citation": "Alfred J. Menezes, Tatsuaki Okamoto, Scott A. Vanstone. Reducing Elliptic Curve Logarithms to Logarithms in a Finite Field. STOC 1991, pp. 80–89, 1991.",
+    "doi": "10.1145/103418.103434",
+    "catalogId": "CL10239",
+    "checkedUtc": "2026-12-23",
+    "note": "Uses the Weil pairing to move an elliptic-curve discrete logarithm into the multiplicative group of an extension field, where subexponential index-calculus methods apply when the embedding degree k is small; the reason Section A4 lists the embedding degree beside the field size."
+  },
+  {
+    "label": "Key sizes for pairing-friendly curves",
+    "citation": "Razvan Barbulescu, Sylvain Duquesne. Updating Key Size Estimations for Pairings. Journal of Cryptology 32(4), pp. 1298–1336, 2019.",
+    "doi": "10.1007/s00145-018-9280-5",
+    "catalogId": "EP2017-0334",
+    "checkedUtc": "2026-12-23",
+    "note": "Revises the key sizes that pairing-friendly curves need after progress in number field sieve attacks on discrete logarithms in the pairing's target field, the background to Section A4's approximately 128-bit classical target, which the lab calls a design goal rather than a guarantee."
+  },
+  {
     "label": "Identity-based encryption comparison",
     "citation": "Dan Boneh, Matt Franklin. Identity-Based Encryption from the Weil Pairing. CRYPTO 2001, LNCS 2139, pp. 213–229, 2001.",
     "doi": "10.1007/3-540-44647-8_13",

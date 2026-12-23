@@ -80,6 +80,65 @@
       "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-44647-8_13",
       "catalogRowAtCheck": 412,
       "catalogIdentityStatus": "Catalog identifies the original Boneh–Franklin 2001 work without a DOI in column N; reading uses its independently verified conference chapter DOI. No PDF equivalence claim."
+    },
+    {
+      "doi": "10.1007/978-3-540-72540-4_13",
+      "title": "The Power of Proofs-of-Possession: Securing Multiparty Signatures against Rogue-Key Attacks",
+      "authors": [
+        "Thomas Ristenpart",
+        "Scott Yilek"
+      ],
+      "year": 2007,
+      "venue": "Advances in Cryptology - EUROCRYPT 2007, pp. 228–245",
+      "citation": "Thomas Ristenpart, Scott Yilek. The Power of Proofs-of-Possession: Securing Multiparty Signatures against Rogue-Key Attacks. EUROCRYPT 2007, pp. 228–245, 2007.",
+      "catalogId": "EP2007-0264",
+      "checkedUtc": "2026-12-23T06:14:06.089428+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-72540-4_13"
+    },
+    {
+      "doi": "10.1007/978-3-030-03329-3_15",
+      "title": "Compact Multi-signatures for Smaller Blockchains",
+      "authors": [
+        "Dan Boneh",
+        "Manu Drijvers",
+        "Gregory Neven"
+      ],
+      "year": 2018,
+      "venue": "Advances in Cryptology – ASIACRYPT 2018, LNCS 11273, pp. 435–464",
+      "citation": "Dan Boneh, Manu Drijvers, Gregory Neven. Compact Multi-Signatures for Smaller Blockchains. ASIACRYPT 2018, LNCS 11273, pp. 435–464, 2018.",
+      "catalogId": "EP2018-0483",
+      "checkedUtc": "2026-12-23T06:14:06.089428+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-03329-3_15"
+    },
+    {
+      "doi": "10.1145/103418.103434",
+      "title": "Reducing elliptic curve logarithms to logarithms in a finite field",
+      "authors": [
+        "Alfred J. Menezes",
+        "Tatsuaki Okamoto",
+        "Scott A. Vanstone"
+      ],
+      "year": 1991,
+      "venue": "Proceedings of the twenty-third annual ACM Symposium on Theory of Computing (STOC '91), pp. 80–89",
+      "citation": "Alfred J. Menezes, Tatsuaki Okamoto, Scott A. Vanstone. Reducing Elliptic Curve Logarithms to Logarithms in a Finite Field. STOC 1991, pp. 80–89, 1991.",
+      "catalogId": "CL10239",
+      "checkedUtc": "2026-12-23T06:14:06.089428+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/103418.103434"
+    },
+    {
+      "doi": "10.1007/s00145-018-9280-5",
+      "title": "Updating Key Size Estimations for Pairings",
+      "authors": [
+        "Razvan Barbulescu",
+        "Sylvain Duquesne"
+      ],
+      "year": 2018,
+      "venue": "Journal of Cryptology 32(4), pp. 1298–1336",
+      "citation": "Razvan Barbulescu, Sylvain Duquesne. Updating Key Size Estimations for Pairings. Journal of Cryptology 32(4), pp. 1298–1336, 2019.",
+      "catalogId": "EP2017-0334",
+      "checkedUtc": "2026-12-23T06:14:06.089428+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-018-9280-5",
+      "catalogIdentityStatus": "Catalog row EP2017-0334 is the IACR ePrint 2017/334 version (catalog year 2017); the DOI is the Journal of Cryptology article, which OpenAlex dates 2018-01-29 (online publication). The citation gives the year of volume 32 (2019)."
     }
   ],
   "catalogSelection": {

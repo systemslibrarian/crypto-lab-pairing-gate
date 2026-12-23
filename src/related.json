@@ -1,0 +1,7 @@
+[
+  { "id": "ibe-gate", "title": "IBE Gate" },
+  { "id": "musig-gate", "title": "MuSig Gate" },
+  { "id": "frost-threshold", "title": "FROST Threshold" },
+  { "id": "ed25519-forge", "title": "Ed25519 Forge" },
+  { "id": "zk-proof-lab", "title": "ZK Proof Lab" }
+]
