@@ -496,14 +496,14 @@ ${relatedDemosHtml}
 </footer>
 `;
 
-// Dismiss the dated notice for this page view; its sources stay at the end of the exhibits.
+// The dated notice opens <main>, after the hero, the Challenge callout and the exhibit strip.
+// Dismissing it hides it for this page view and moves focus to <main>; its sources stay at the end
+// of the exhibits.
 const curveStatusTemplate = document.querySelector<HTMLTemplateElement>('#curve-status-template');
-if (curveStatusTemplate) $('.cl-hero').appendChild(curveStatusTemplate.content.cloneNode(true));
+if (curveStatusTemplate) $('main').prepend(curveStatusTemplate.content.cloneNode(true));
 $('#curve-status-dismiss').addEventListener('click', () => {
   $('#curve-status-2026-12').hidden = true;
-  const heading = $<HTMLHeadingElement>('.cl-hero-title');
-  heading.setAttribute('tabindex', '-1');
-  heading.focus();
+  $<HTMLElement>('#main-content').focus();
 });
 const curveReadingTemplate = document.querySelector<HTMLTemplateElement>('#curve-reading-template');
 if (curveReadingTemplate) $('main').append(curveReadingTemplate.content.cloneNode(true));

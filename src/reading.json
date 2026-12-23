@@ -29,7 +29,7 @@
     "doi": "10.1007/978-3-540-72540-4_13",
     "catalogId": "EP2007-0264",
     "checkedUtc": "2026-12-23",
-    "note": "Rogue-key attacks on multiparty signatures and the proof-of-possession defence, in which each signer proves it knows the secret key behind the public key it registers: the attack of Section D and the Challenge, and the defence that refuses the Challenge's rogue key."
+    "note": "Rogue-key attacks on multiparty signatures and the proof-of-possession defense, in which each signer proves it knows the secret key behind the public key it registers: the attack of Section D and the Challenge, and the defense that refuses the Challenge's rogue key."
   },
   {
     "label": "Rogue-key-resistant BLS multi-signatures",
@@ -37,7 +37,7 @@
     "doi": "10.1007/978-3-030-03329-3_15",
     "catalogId": "EP2018-0483",
     "checkedUtc": "2026-12-23",
-    "note": "BLS multi-signatures for blockchains that resist rogue keys without proofs of possession by weighting each public key with a hash of the whole key set, the approach of the third defence in Section D3."
+    "note": "BLS multi-signatures for blockchains that resist rogue keys without proofs of possession by weighting each public key with a hash of the whole key set, the approach of the third defense in Section D3."
   },
   {
     "label": "Pairing reduction of elliptic-curve discrete logs",
@@ -45,7 +45,7 @@
     "doi": "10.1145/103418.103434",
     "catalogId": "CL10239",
     "checkedUtc": "2026-12-23",
-    "note": "Uses the Weil pairing to move an elliptic-curve discrete logarithm into the multiplicative group of an extension field, where subexponential index-calculus methods apply when the embedding degree k is small; the reason Section A4 lists the embedding degree beside the field size."
+    "note": "Uses the Weil pairing to move an elliptic-curve discrete logarithm into the multiplicative group of an extension field, where subexponential index-calculus methods apply when the embedding degree k is small: why the embedding degree k = 12 listed in Section A4 matters to the curve's security."
   },
   {
     "label": "Key sizes for pairing-friendly curves",

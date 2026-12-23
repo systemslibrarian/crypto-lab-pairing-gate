@@ -1285,6 +1285,8 @@ button.curve-status-dismiss{font:inherit;line-height:1.4;min-height:44px;max-wid
 .curve-status-notice li+li,.curve-reading li+li{margin-top:.75rem;}
 .curve-status-notice a,.curve-reading a{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:.15em;}
 .curve-reading{color:var(--text);text-align:left;}
+/* The dated notice opens <main>, spaced like an exhibit card. */
+main > .curve-status-notice{margin:0 0 1.5rem;}
 /* The curve status sources close the exhibits, in a box like theirs. */
 main > .curve-reading{margin-bottom:1.5rem;padding:1.5rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);}
 
