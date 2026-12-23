@@ -182,10 +182,20 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <span class="cl-hero-why-label">WHY IT MATTERS</span>
     <p class="cl-hero-why-text">Aggregate BLS signatures compress many validator votes into one constant-size signature. The final same-message equation has two pairing terms, while collecting and adding n keys and signatures still costs O(n). That same bilinearity enables the rogue-key attack and its proof-of-possession defense.</p>
   </aside>
-  <a class="portfolio-link" href="https://systemslibrarian.github.io/crypto-lab/">← crypto-lab portfolio</a>
 </header>
 
 <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+
+<nav class="exhibit-strip" aria-label="Exhibits">
+  <ol role="list">
+    <li><a class="exhibit-strip-item" href="#section-a"><span class="exhibit-strip-num" aria-hidden="true">01</span> What Is a Pairing?</a></li>
+    <li><a class="exhibit-strip-item" href="#section-b"><span class="exhibit-strip-num" aria-hidden="true">02</span> BLS Signature Scheme</a></li>
+    <li><a class="exhibit-strip-item" href="#section-c"><span class="exhibit-strip-num" aria-hidden="true">03</span> Signature Aggregation</a></li>
+    <li><a class="exhibit-strip-item" href="#section-d"><span class="exhibit-strip-num" aria-hidden="true">04</span> Rogue Key Attack &amp; Defenses</a></li>
+    <li><a class="exhibit-strip-item" href="#section-e"><span class="exhibit-strip-num" aria-hidden="true">05</span> Where Pairings Appear</a></li>
+    <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
+  </ol>
+</nav>
 
 <main id="main-content" tabindex="-1">
 
@@ -469,6 +479,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <p>The aggregate signature stays one group element, and its final same-message equation has two pairing terms. Constructing and validating the aggregate is still not free: adding n contributions and establishing the signer set remain O(n).</p>
 </section>
 
+<p id="copy-status" role="status" class="sr-only"></p>
 </main>
 
 <!-- The Challenge stands after every exhibit and before the footer. It is drawn once and never
@@ -479,15 +490,13 @@ ${furtherReadingHtml}
 
 ${relatedDemosHtml}
 
-<footer>
-  <a href="https://systemslibrarian.github.io/crypto-lab/">crypto-lab portfolio</a>
-  <p class="scripture">"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31</p>
+<footer class="scripture-footer">
+  <p class="footer-links"><a href="https://systemslibrarian.github.io/crypto-lab/">crypto-lab portfolio</a></p>
+  <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
 </footer>
-
-<p id="copy-status" role="status" class="sr-only"></p>
 `;
 
-// Dismiss the dated notice for this page view; its sources stay in Further reading.
+// Dismiss the dated notice for this page view; its sources stay at the end of the exhibits.
 const curveStatusTemplate = document.querySelector<HTMLTemplateElement>('#curve-status-template');
 if (curveStatusTemplate) $('.cl-hero').appendChild(curveStatusTemplate.content.cloneNode(true));
 $('#curve-status-dismiss').addEventListener('click', () => {
@@ -497,7 +506,7 @@ $('#curve-status-dismiss').addEventListener('click', () => {
   heading.focus();
 });
 const curveReadingTemplate = document.querySelector<HTMLTemplateElement>('#curve-reading-template');
-if (curveReadingTemplate) $('footer').prepend(curveReadingTemplate.content.cloneNode(true));
+if (curveReadingTemplate) $('main').append(curveReadingTemplate.content.cloneNode(true));
 
 // ============================================================
 // Copy-to-clipboard (event delegation for dynamically rendered buttons)
@@ -1437,3 +1446,38 @@ function mountChallenge(): void {
   openChallengeLinks();
   window.addEventListener('hashchange', openChallengeLinks);
 }
+
+// ============================================================
+// Exhibit strip: the jump menu under the hero. The link of the exhibit
+// being read is marked aria-current and underlined in the accent.
+// ============================================================
+function mountExhibitStrip(): void {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip a.exhibit-strip-item'));
+  const targets = links.map((link) => document.getElementById(link.hash.slice(1)));
+  let queued = false;
+  const markCurrent = (): void => {
+    queued = false;
+    // The exhibit that crosses a line a third of the way down the window is the one being read.
+    const line = window.innerHeight / 3;
+    let current = -1;
+    targets.forEach((target, i) => {
+      if (!target) return;
+      const box = target.getBoundingClientRect();
+      if (box.top <= line && box.bottom > line) current = i;
+    });
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  const queue = (): void => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(markCurrent);
+  };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  markCurrent();
+}
+
+mountExhibitStrip();
