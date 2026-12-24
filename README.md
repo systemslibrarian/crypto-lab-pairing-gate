@@ -103,7 +103,7 @@ npm run test:mutations            # deliberate mistakes in the exhibits
 npm run test:challenge-mutations  # deliberate mistakes in the Challenge
 ```
 
-- `npm test` runs the 12 tests of the Python kit (`npm run test:python`), then `npm run test:unit`: the 14 tests in `tests/` with `tsx`, and after them the 18 Challenge tests in `src/challenge/` with Vitest.
+- `npm test` runs the 19 tests of the Python kit (`npm run test:python`), then `npm run test:unit`: the 14 tests in `tests/` with `tsx`, and after them the 18 Challenge tests in `src/challenge/` with Vitest.
 - `npm run test:a11y` runs all 28 browser tests. 15 of them are in `e2e/challenge.spec.ts`: they run the starter, the control and the solution in the page's own Python, programs that break a rule, shared links and axe at three widths. The accessibility gate also scans a finished and a stopped Challenge.
 - `npm run test:challenge-mutations` applies the 59 deliberate mistakes in `scripts/challenge-mutations.mjs` one at a time and requires the named test to fail for each. `mutation-evidence-challenge.json` records the last complete run.
 

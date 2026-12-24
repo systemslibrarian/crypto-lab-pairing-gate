@@ -68,12 +68,17 @@ answer. A wrong type, a wrong length or a call over the limit ends the game as a
 Add `--trials 20` to play more games. One game takes about a second, because the pairing is
 written in plain Python.
 
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
+
 ## What is in the kit
 
 - `starters/rogue_key.py`: the program for you to finish.
 - `solutions/rogue_key.py`: one worked answer. Try it yourself first.
 - `oracle.py`: the honest signer, both checks and the rules of the game.
 - `run_game.py`: plays the games and counts the wins.
+- `labkit/separate_process.py`: runs your program in its own process.
 - `labkit/`: the curve and pairing code that judges your answer, and small helper functions.
   You do not need to read it.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
