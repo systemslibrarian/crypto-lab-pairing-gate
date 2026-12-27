@@ -1406,8 +1406,8 @@ $('#d-defend').addEventListener('click', async () => {
         <div class="ob-head"><span class="label">Rogue key — PoP check</span></div>
         <div class="value">${
           roguePopValid
-            ? '<span class="badge invalid">❌ PoP VALID (unexpected)</span>'
-            : '<span class="badge valid">✅ PoP INVALID — key rejected</span>'
+            ? '<span class="badge invalid">❌ ROGUE KEY ACCEPTED — PoP valid (unexpected)</span>'
+            : '<span class="badge valid">🛡️ ROGUE KEY REJECTED — PoP invalid</span>'
         }</div>
       </div>
       <p class="verdict-lead valid-text">With the CFRG draft's Proof-of-Possession operation, the registry rejects the rogue key before it enters the aggregate set: the attacker cannot produce a proof under the dedicated <code>BLS_POP_…</code> domain. Ethereum's deposit signature serves a related registration purpose but signs a different, domain-separated deposit message.</p>
